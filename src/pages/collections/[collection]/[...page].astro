@@ -36,7 +36,14 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 	return collections!.flatMap((collection) => {
 		let collectionPosts = posts.filter((post) => post.Collection === collection.name);
-		collectionPosts.sort((a, b) => (a.Pinned === b.Pinned ? 0 : a.Pinned ? -1 : 1));
+		// Sort: pinned first, then by Rank (ascending, unset = last), then newest first
+		collectionPosts.sort((a, b) => {
+			if (a.Pinned !== b.Pinned) return a.Pinned ? -1 : 1;
+			const rankA = a.Rank ?? Number.POSITIVE_INFINITY;
+			const rankB = b.Rank ?? Number.POSITIVE_INFINITY;
+			if (rankA !== rankB) return rankA - rankB;
+			return new Date(b.Date).getTime() - new Date(a.Date).getTime();
+		});
 		const uniqueTags = getUniqueTags(collectionPosts);
 
 		const uniqueTagsWithCounts = uniqueTags.map((tag) => {
