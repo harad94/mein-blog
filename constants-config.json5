@@ -78,13 +78,13 @@
 			},
 			// Link colors
 			link: {
-				light: "85 123 118",
-				dark: "199 200 203",
+				light: "35 90 150",
+				dark: "130 175 235",
 			},
 			// Primary accent color (e.g., for titles, highlights)
 			accent: {
-				light: "203 41 65",
-				dark: "41 188 136",
+				light: "30 64 110",
+				dark: "120 170 255",
 			},
 			// Secondary accent color (e.g., for borders, subtle highlights)
 			"accent-2": {
@@ -93,8 +93,8 @@
 			},
 			// Color for blockquotes and other special text
 			quote: {
-				light: "203 41 65",
-				dark: "205 254 183",
+				light: "30 64 110",
+				dark: "150 190 255",
 			},
 		},
 		"fontfamily-google-fonts": {
@@ -102,7 +102,7 @@
 			// We automatically load weights [400, 500, 600, 700] and styles [normal, italic] for all fonts (it is fine if they are not available).
 			// Main body/UI font - can be a sans-serif OR serif typeface (e.g., "Roboto", "Merriweather", "Inter")
 			// If empty and mono-font-name is set, mono will be used for everything.
-			"sans-font-name": "Roboto",
+			"sans-font-name": "Source Serif 4",
 			// Monospace font for code blocks (e.g., "Fira Code", "JetBrains Mono")
 			// No need to escape spaces in font names!
 			"mono-font-name": "Roboto Mono",
