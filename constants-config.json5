@@ -15,7 +15,7 @@
 		// Your name or the name of your site's author. Used in RSS feeds, OG images etc and other metadata for attribution.
 		author: "Hannes Radinger",
 		// Your custom domain name (e.g., "example.com"). Important: Do NOT include "https://" or a trailing slash. Leave this empty if you are deploying to a service like Vercel or Netlify without a custom domain.
-		"custom-domain": "",
+		"custom-domain": "der-kultivierte-mann.de",
 		// The sub-directory your site is deployed in (e.g., "/blog"). Leave empty if your site is at the root of your domain. Must start with a forward slash "/" if used.
 		"base-path": "/mein-blog",
 		// If the Authors property doesn't exist in your Notion database, all settings from now on below in this key are ignored.
