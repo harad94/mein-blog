@@ -139,14 +139,14 @@
 	// === Analytics Tracking ===
 	tracking: {
 		"google-analytics": {
-			"use-ga": true,
+			"use-ga": false,
 			// Your Google Analytics 4 Measurement ID (e.g., G-XXXXXXXXXX).
 			"public-ga-tracking-id": "",
 		},
 		// Umami is a privacy-focused, open-source analytics alternative to Google Analytics.
 		umami: {
-			"use-umami": false,
-			// The website ID from your Umami dashboard.
+			"use-umami": true,
+			// TODO: Website-ID aus dem Umami-Dashboard eintragen (https://app.umami.is → Website → Settings → ID, UUID-Format).
 			"data-website-id": "",
 			// Set to true if you are hosting your own Umami instance.
 			"self-hosted": false,
