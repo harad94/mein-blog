@@ -117,8 +117,8 @@
 	// Add your social media profile URLs here. They will be displayed in the site's social list component.
 	// The keys (e.g., 'github', 'twitter') are fixed and correspond to specific icons.
 	socials: {
-		email: "mailto:your-email@example.com",
-		github: "",
+		email: "mailto:hannes@radinger.de",
+		github: "https://github.com/harad94",
 		googlescholar: "",
 		semanticscholar: "",
 		dblp: "",
@@ -165,10 +165,10 @@
 		// Layout style: 1 for a single column with a background image, 2 for a side-by-side layout.
 		columns: 1,
 		// If true, the post's excerpt will be included in the OG image.
-		excerpt: false,
+		excerpt: true,
 		// Font configuration for OG images
 		// Title and footnote can be any google font
-		"title-font-name": "Kreon",
+		"title-font-name": "Source Serif 4",
 		"title-font-weight": 500, // Default: 400 (regular)
 		// Footnote font (author, date etc)
 		"footnote-font-name": "JetBrains Mono",
@@ -179,10 +179,12 @@
 	comments: {
 		// Giscus is a comments system powered by GitHub Discussions. It's free and open-source. Go here for the process of setting it up: https://giscus.app/
 		giscus: {
-			"data-repo": "nerdymomocat-templates/webtrotion-astro-notion-cms-website-blog",
-			"data-repo-id": "R_kgDOK0FuUA",
-			"data-category": "Announcements",
-			"data-category-id": "DIC_kwDOK0FuUM4CbZ5A",
+			// TODO: Discussions in github.com/harad94/mein-blog aktivieren (Settings → General → Features → Discussions),
+			// dann auf https://giscus.app die data-repo-id und data-category-id für harad94/mein-blog eintragen.
+			"data-repo": "harad94/mein-blog",
+			"data-repo-id": "",
+			"data-category": "General",
+			"data-category-id": "",
 			"data-mapping": "pathname",
 			"data-input-position": "top",
 			"data-reactions-enabled": true,
