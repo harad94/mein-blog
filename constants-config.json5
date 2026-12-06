@@ -55,8 +55,8 @@
 		"hide-underscore-slugs-in-lists": true,
 		// Listing view style for post lists.
 		// "list" (default): Traditional vertical list with title, date, excerpt, and tags.
-		// "gallery": Card-based grid layout with FeaturedImage thumbnails.
-		"listing-view": "list",
+		// "gallery": Card-based grid layout with FeaturedImage thumbnails (bankeronwheels-like card grid).
+		"listing-view": "gallery",
 	},
 
 	// === Theme Customization ===
@@ -67,35 +67,35 @@
 		// Define your site's color palette.
 		// Colors MUST be in RGB format, with spaces between numbers (e.g., "255 255 255").
 		colors: {
-			// Background colors
+			// Background colors (clean white like bankeronwheels)
 			bg: {
-				light: "249 249 249",
-				dark: "28 30 32",
+				light: "255 255 255",
+				dark: "15 23 42",
 			},
-			// Main text colors
+			// Main text colors (dark navy)
 			text: {
-				light: "34 39 42",
-				dark: "255 255 255",
+				light: "15 23 42",
+				dark: "226 232 240",
 			},
-			// Link colors
+			// Link colors (professional blue)
 			link: {
-				light: "35 90 150",
-				dark: "130 175 235",
+				light: "37 99 235",
+				dark: "147 197 253",
 			},
 			// Primary accent color (e.g., for titles, highlights)
 			accent: {
-				light: "30 64 110",
-				dark: "120 170 255",
+				light: "37 99 235",
+				dark: "96 165 250",
 			},
 			// Secondary accent color (e.g., for borders, subtle highlights)
 			"accent-2": {
-				light: "17 17 17",
-				dark: "237 237 237",
+				light: "15 23 42",
+				dark: "226 232 240",
 			},
 			// Color for blockquotes and other special text
 			quote: {
-				light: "30 64 110",
-				dark: "150 190 255",
+				light: "37 99 235",
+				dark: "147 197 253",
 			},
 		},
 		"fontfamily-google-fonts": {
@@ -103,7 +103,7 @@
 			// We automatically load weights [400, 500, 600, 700] and styles [normal, italic] for all fonts (it is fine if they are not available).
 			// Main body/UI font - can be a sans-serif OR serif typeface (e.g., "Roboto", "Merriweather", "Inter")
 			// If empty and mono-font-name is set, mono will be used for everything.
-			"sans-font-name": "Source Serif 4",
+			"sans-font-name": "Inter",
 			// Monospace font for code blocks (e.g., "Fira Code", "JetBrains Mono")
 			// No need to escape spaces in font names!
 			"mono-font-name": "Roboto Mono",
