@@ -75,6 +75,11 @@ interface Props {
 
 const { page, collection, description, uniqueTags } = Astro.props as Props;
 
+// Serien-TOC: alle Beiträge dieser Collection mit Rank (z. B. Teil I–VIII), nach Rank sortiert
+const seriesPosts = page.data
+	.filter((post) => post.Rank !== null && post.Rank !== undefined)
+	.sort((a, b) => (a.Rank ?? 0) - (b.Rank ?? 0));
+
 // Compute caching info for each post in page.data
 const allPosts = await getAllPosts();
 const allPostsMap: Record<string, Post> = Object.fromEntries(allPosts.map((p) => [p.PageId, p]));
@@ -138,6 +143,22 @@ const paginationProps = {
 	<PageLayout meta={meta}>
 		<h1 class="title mb-6">{collection}</h1>
 		{description && <q class="-mt-3 mb-6 block italic">{description}</q>}
+		{
+			seriesPosts.length > 0 && (
+				<aside class="mb-8 rounded-xl border-2 border-accent/30 bg-accent/5 p-5 print:hidden" aria-label="Inhaltsverzeichnis der Serie">
+					<h2 class="mb-3 text-lg font-bold text-accent-2">Inhalt der Serie</h2>
+					<ol class="list-decimal space-y-1 ps-5">
+						{seriesPosts.map((post) => (
+							<li>
+								<a href={getNavLink("/posts/" + post.Slug + "/")} class="text-accent hover:underline" data-astro-prefetch>
+									{post.Title}
+								</a>
+							</li>
+						))}
+					</ol>
+				</aside>
+			)
+		}
 		<div class="listing-grid">
 			<section aria-label="Blog post list" class="col-span-3 print:col-span-full">
 				{
