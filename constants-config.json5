@@ -131,7 +131,7 @@
 		mastodon: "",
 		bluesky: "",
 		calendar: "",
-		kofi: "",
+		kofi: "https://ko-fi.com/hannes94",
 		"buy-me-a-coffee": "",
 		// This link is for forked repo you'll end up having. Feel free to change it to your needs.
 		"this-github-repo": "https://github.com/nerdymomocat-templates/webtrotion-astro-notion-cms-website-blog",
