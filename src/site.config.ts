@@ -31,5 +31,6 @@ export const siteInfo: SiteConfig = {
 		// link: "https://webmention.io/astro-cactus.chriswilliams.dev/webmention",
 		// site: "https://astro-cactus.chriswilliams.dev/",
 	},
-	logo: database.Icon || null,
+	// Eigenes Logo (Zylinder + M) statt des Notion-Datenbank-Icons – liegt in public/logo.svg
+	logo: { Type: "external", Url: "/logo.svg" } as unknown as FileObject,
 };
