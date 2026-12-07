@@ -1,4 +1,4 @@
-import { getAllPages, getAllPosts, getDataSource } from "@/lib/notion/client";
+import { getAllPages, getDataSource } from "@/lib/notion/client";
 
 import { MENU_PAGES_COLLECTION, HOME_PAGE_SLUG } from "@/constants";
 import { slugify } from "@/utils/slugify";
@@ -73,27 +73,10 @@ export async function getMenu(): Promise<
 	};
 	const pages = await getAllPages();
 	const collections = await getCollections();
-	const allPosts = await getAllPosts();
-	const collectionLinks = collections!.map((name) => {
-		// Dropdown: alle Beiträge dieser Collection, gepinnte zuerst, dann Rank, dann Datum
-		const posts = allPosts
-			.filter((post) => post.Collection === name)
-			.sort((a, b) => {
-				if (a.Pinned !== b.Pinned) return a.Pinned ? -1 : 1;
-				const rankA = a.Rank ?? Number.POSITIVE_INFINITY;
-				const rankB = b.Rank ?? Number.POSITIVE_INFINITY;
-				if (rankA !== rankB) return rankA - rankB;
-				return new Date(b.Date).getTime() - new Date(a.Date).getTime();
-			});
-		return {
-			title: name,
-			path: withTrailingSlash(getNavLink("/collections/" + slugify(name))),
-			children: posts.map((post) => ({
-				title: post.Title,
-				path: withTrailingSlash(getNavLink("/posts/" + post.Slug)),
-			})),
-		};
-	});
+	const collectionLinks = collections!.map((name) => ({
+		title: name,
+		path: withTrailingSlash(getNavLink("/collections/" + slugify(name))),
+	}));
 
 	const rankedPages = pages
 		.map((page) => ({

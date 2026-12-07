@@ -83,45 +83,18 @@ const rssFeedUrl = new URL(getNavLink("/rss.xml"), Astro.site).toString();
 		</a>
 		<nav id="navigation-menu" class="nav-menu" aria-label="Main menu">
 			{
-				menuLinks.map((link) =>
-					link.children && link.children.length > 0 ? (
-						<div class="nav-item group relative">
-							<a
-								href={link.path}
-								class="nav-link flex items-center gap-1"
-								aria-current={currentPath === normalizeNavPath(link.path) ? "page" : false}
-								data-astro-prefetch
-								data-page-icon-emoji={link.icon?.emoji}
-								data-page-icon-image={link.icon?.image}
-							>
-								{link.title}
-								<span class="text-[0.6em] opacity-70" aria-hidden="true">▾</span>
-							</a>
-							<div class="absolute start-0 top-full z-50 hidden min-w-64 rounded-lg border border-accent-2/20 bg-bgColor p-2 shadow-lg group-hover:block max-sm:static max-sm:block max-sm:min-w-0 max-sm:rounded-none max-sm:border-0 max-sm:p-0 max-sm:shadow-none">
-								{link.children.map((child) => (
-									<a
-										href={child.path}
-										class="block rounded-md px-3 py-1.5 text-sm text-textColor/80 transition-colors hover:bg-accent/10 hover:text-accent max-sm:px-6 max-sm:text-xs"
-										data-astro-prefetch
-									>
-										{child.title}
-									</a>
-								))}
-							</div>
-						</div>
-					) : (
-						<a
-							href={link.path}
-							class="nav-link"
-							aria-current={currentPath === normalizeNavPath(link.path) ? "page" : false}
-							data-astro-prefetch
-							data-page-icon-emoji={link.icon?.emoji}
-							data-page-icon-image={link.icon?.image}
-						>
-							{link.title}
-						</a>
-					),
-				)
+				menuLinks.map((link) => (
+					<a
+						href={link.path}
+						class="nav-link"
+						aria-current={currentPath === normalizeNavPath(link.path) ? "page" : false}
+						data-astro-prefetch
+						data-page-icon-emoji={link.icon?.emoji}
+						data-page-icon-image={link.icon?.image}
+					>
+						{link.title}
+					</a>
+				))
 			}
 		</nav>
 	</div>
