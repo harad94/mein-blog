@@ -31,5 +31,6 @@ export const siteInfo: SiteConfig = {
 		// link: "https://webmention.io/astro-cactus.chriswilliams.dev/webmention",
 		// site: "https://astro-cactus.chriswilliams.dev/",
 	},
-	logo: database.Icon || null,
+	// Eigenes Logo (Zylinder + M) statt des Notion-Datenbank-Icons – absolute URL nötig für OG-Image-Generierung (satori)
+	logo: { Type: "external", Url: "https://der-kultivierte-mann.de/logo.svg" } as unknown as FileObject,
 };
