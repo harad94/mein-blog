@@ -121,6 +121,7 @@ if (showHeroBackground && post.Cover?.Url) {
 							)}`}
 							aria-label={`View more blogs with the tag ${tag.name}`}
 							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+							data-astro-prefetch
 							data-pagefind-filter="tags"
 						>
 							{tag.name}

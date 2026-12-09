@@ -188,6 +188,7 @@ if (showHeroBackground && post_full_preview.Cover?.Url) {
 							class={`notion-tag ${getNotionColorToTailwindColor(tag.color + "-background", true)}`}
 							aria-label={`View more blogs with the tag ${tag.name}`}
 							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+							data-astro-prefetch
 						>
 							{tag.name}
 						</a>{" "}

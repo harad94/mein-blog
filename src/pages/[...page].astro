@@ -226,7 +226,7 @@ if (pageFound && page.Slug === HOME_PAGE_SLUG && RECENT_POSTS_ON_HOME_PAGE) {
 								</ul>
 							)}
 							<span class="mt-4 block sm:text-end">
-								<a class="view-all-link" href={getNavLink("/posts/")} aria-label="View all posts">
+								<a class="view-all-link" href={getNavLink("/posts/")} aria-label="View all posts" data-astro-prefetch>
 									View all
 									<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
 								</a>

@@ -58,6 +58,7 @@ const external = isExternalPost(post);
 						class={`notion-tag ${getNotionColorToTailwindColor(tag.color + "-background", true)}`}
 						aria-label={`View more blogs with the tag ${tag.name}`}
 						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+						data-astro-prefetch
 					>
 						{tag.name}
 					</a>{" "}

@@ -90,6 +90,7 @@ const paginationProps = {
 										true,
 									)}`}
 									href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+									data-astro-prefetch
 									aria-label={`View all posts with the tag: ${tag.name}`}
 								>
 									{tag.name}
