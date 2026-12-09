@@ -8,7 +8,7 @@ import { getNavLink, getNotionImage, getImageComponentFormat } from "@/lib/blog-
 import Icon from "@/components/ui/Icon.astro";
 import { slugify } from "@/utils";
 import { getImage } from "astro:assets";
-import { COVER_AS_HERO_BACKGROUND_ENABLED } from "@/constants";
+import { COVER_AS_HERO_BACKGROUND_ENABLED, t } from "@/constants";
 import HeroBackgroundCover from "@/components/layout/HeroBackgroundCover.astro";
 
 interface Props {
@@ -119,8 +119,9 @@ if (showHeroBackground && post.Cover?.Url) {
 								tag.color + "-background",
 								true,
 							)}`}
-							aria-label={`View more blogs with the tag ${tag.name}`}
+							aria-label={`${t("view-tag", "Weitere Beiträge mit dem Tag")}: ${tag.name}`}
 							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+							data-astro-prefetch
 							data-pagefind-filter="tags"
 						>
 							{tag.name}

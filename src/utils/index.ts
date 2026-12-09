@@ -99,7 +99,8 @@ export async function getMenu(): Promise<
 	);
 
 	// Reihenfolge: Home zuerst, dann Ressorts (Collections), dann statische Seiten (z. B. Über mich) rechts
-	const homeLink = pageLinks.find((l) => l.path === "/");
-	const otherPages = pageLinks.filter((l) => l.path !== "/");
+	const homePath = withTrailingSlash(getNavLink("/"));
+	const homeLink = pageLinks.find((l) => l.path === homePath);
+	const otherPages = pageLinks.filter((l) => l.path !== homePath);
 	return [...(homeLink ? [homeLink] : []), ...collectionLinks, ...otherPages];
 }

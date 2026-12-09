@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Search from "@/components/ui/Search.astro";
 import { getMenu } from "@/utils";
+import { t } from "@/constants";
 import { siteInfo } from "@/site.config";
 import { getNavLink, getNotionImage, normalizeNavPath } from "@/lib/blog-helpers";
 import Icon from "@/components/ui/Icon.astro";
@@ -117,7 +118,7 @@ const rssFeedUrl = new URL(getNavLink("/rss.xml"), Astro.site).toString();
 				id="toggle-navigation-menu"
 				class="group relative ms-4 h-7 w-7 cursor-pointer sm:invisible sm:hidden"
 				type="button"
-				aria-label="Open main menu"
+				aria-label={t("open-main-menu", "Hauptmenü öffnen")}
 				aria-expanded="false"
 				aria-haspopup="menu"
 			>

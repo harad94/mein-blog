@@ -365,7 +365,6 @@ const readBuildStartTime = () => {
 };
 
 export const LAST_BUILD_TIME = readBuildStartTime();
-console.log("Last Build Start Time:", LAST_BUILD_TIME);
 
 export const INTERLINKED_CONTENT =
 	key_value_from_json?.["auto-extracted-sections"]?.["interlinked-content"] || null;
@@ -389,6 +388,14 @@ export const LISTING_VIEW: "list" | "gallery" =
 	key_value_from_json?.["collections-and-listings"]?.["listing-view"] === "gallery"
 		? "gallery"
 		: "list";
+
+// Per-collection heading for the series TOC box on collection pages (fallback: "Inhalt der Serie")
+export const SERIES_TOC_TITLES: Record<string, string> =
+	key_value_from_json?.["collections-and-listings"]?.["series-toc-titles"] || {};
+
+// Central UI strings (German by default, overridable via "ui-strings" in constants-config.json5)
+export const UI_STRINGS: Record<string, string> = key_value_from_json?.["ui-strings"] || {};
+export const t = (key: string, fallback = ""): string => UI_STRINGS[key] ?? fallback;
 
 export const GOOGLE_SEARCH_CONSOLE_META_TAG =
 	key_value_from_json?.tracking?.["google-search-console-html-tag"] || null;

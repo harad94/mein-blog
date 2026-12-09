@@ -3,7 +3,7 @@ import type { AuthorProperty } from "@/lib/interfaces";
 import { getNavLink } from "@/lib/blog-helpers";
 import { slugify } from "@/utils";
 import Icon from "@/components/ui/Icon.astro";
-import { AUTHORS_CONFIG } from "@/constants";
+import { AUTHORS_CONFIG, t } from "@/constants";
 import { shouldShowAuthors } from "@/lib/notion/client";
 import { siteInfo } from "@/siteInfo";
 
@@ -87,7 +87,7 @@ const getAuthorLinkInfo = (author: AuthorProperty) => {
 							<a
 								href={linkInfo.nameLink}
 								class:list={["author-name-link", compact ? "text-xs" : "text-sm"]}
-								title={`View posts by ${author.name}`}
+								title={`${t("view-author-posts", "Beiträge von")} ${author.name}`}
 							>
 								{author.name}
 							</a>

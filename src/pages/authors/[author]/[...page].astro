@@ -12,6 +12,7 @@ import {
 	NUMBER_OF_POSTS_PER_PAGE,
 	AUTHORS_CONFIG,
 	LISTING_VIEW,
+	t,
 } from "@/constants";
 import { getNavLink } from "@/lib/blog-helpers";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
@@ -100,7 +101,7 @@ const authorUrl = url || (isSiteAuthor ? AUTHORS_CONFIG.siteAuthorUrl : undefine
 
 const meta = {
 	title: `Author: ${authorName}`,
-	description: bio || `View all posts by ${authorName}`,
+	description: bio || `${t("author-page-description", "Alle Beiträge von")} ${authorName}`,
 	ogImage: "/og-image/authorpage---" + slugify(authorName) + ".png",
 };
 

@@ -4,19 +4,20 @@ import { getNavLink } from "@/lib/blog-helpers";
 import { getAllTagsWithCounts } from "@/lib/notion/client";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
 import { slugify } from "@/utils";
+import { t } from "@/constants";
 import TagDescPopover from "@/components/popover/TagDescPopover.astro";
 
 const allTags = await getAllTagsWithCounts();
 
 const meta = {
-	title: "All Tags",
-	description: "A list of all the topics I've written about in my posts",
+	title: t("all-tags", "Alle Tags"),
+	description: t("tags-index-description", "Alle Themen, über die ich in meinen Beiträgen geschrieben habe"),
 	ogImage: "/og-image/tagsindex---index.png",
 };
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title text-accent-2 mb-6">Tags</h1>
+	<h1 class="title text-accent-2 mb-6">{t("tags-heading", "Tags")}</h1>
 	<div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
 		{
 			allTags.map((tag) => (
@@ -24,8 +25,8 @@ const meta = {
 					<a
 						class="inline-block"
 						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-						title={`View posts with the tag: ${tag.name}`}
-						aria-label={`View posts with the tag: ${tag.name}`}
+						title={`${t("view-tag", "Beiträge mit dem Tag")}: ${tag.name}`}
+						aria-label={`${t("view-tag", "Beiträge mit dem Tag")}: ${tag.name}`}
 						data-astro-prefetch
 					>
 						<span

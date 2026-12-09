@@ -11,7 +11,7 @@ import {
 	isExternalPost,
 } from "@/lib/blog-helpers";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
-import { OPTIMIZE_IMAGES } from "@/constants";
+import { OPTIMIZE_IMAGES, t } from "@/constants";
 import Icon from "@/components/ui/Icon.astro";
 import { slugify } from "@/utils";
 
@@ -68,7 +68,7 @@ const hasAuthors = post.Authors !== undefined && post.Authors.length > 0;
 		target={external ? "_blank" : undefined}
 		rel={external ? "nofollow noopener" : undefined}
 		data-astro-prefetch={!external ? "" : undefined}
-		aria-label={`Read: ${post.Title}`}
+		aria-label={`${t("read-post", "Lesen")}: ${post.Title}`}
 	>
 		{/* Image Container - 3:2 aspect ratio */}
 		<div class="post-card-image-container">
@@ -117,7 +117,7 @@ const hasAuthors = post.Authors !== undefined && post.Authors.length > 0;
 							name={"pin"}
 							aria-label="Pinned Post"
 							focusable="false"
-							fill="#D50B0D"
+							fill="var(--color-pinned)"
 						/>
 					</div>
 				)
@@ -147,7 +147,7 @@ const hasAuthors = post.Authors !== undefined && post.Authors.length > 0;
 					<>
 						<a
 							class="post-card-author-link"
-							aria-label={`View posts by ${author.name}`}
+							aria-label={`${t("view-author-posts", "Beiträge von")} ${author.name}`}
 							href={getNavLink("/authors/" + slugify(author.name) + "/")}
 						>
 							{author.name}
@@ -170,7 +170,7 @@ const hasAuthors = post.Authors !== undefined && post.Authors.length > 0;
 								tag.color + "-background",
 								true,
 							)}`}
-							aria-label={`View more blogs with the tag ${tag.name}`}
+							aria-label={`${t("view-tag", "Weitere Beiträge mit dem Tag")}: ${tag.name}`}
 							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
 						>
 							{tag.name}

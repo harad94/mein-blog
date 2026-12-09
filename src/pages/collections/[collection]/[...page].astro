@@ -15,6 +15,8 @@ import {
 	NUMBER_OF_POSTS_PER_PAGE,
 	LAST_BUILD_TIME,
 	LISTING_VIEW,
+	SERIES_TOC_TITLES,
+	t,
 } from "@/constants";
 import {
 	getNavLink,
@@ -125,16 +127,16 @@ const postsWithCacheInfo = page.data.map((post) => {
 
 const meta = {
 	title: `${collection}`,
-	description: description || "Read my collection of posts.",
+	description: description || t("collection-default-description", "Alle Beiträge in diesem Ressort"),
 	ogImage: "/og-image/collectionpage---" + collection + ".png",
 };
 
 const paginationProps = {
 	...(page.url.prev && {
-		prevUrl: { url: getNavLink(page.url.prev), text: "Previous Posts" },
+		prevUrl: { url: getNavLink(page.url.prev), text: t("previous-posts", "Vorherige Beiträge") },
 	}),
 	...(page.url.next && {
-		nextUrl: { url: getNavLink(page.url.next), text: "Next Posts" },
+		nextUrl: { url: getNavLink(page.url.next), text: t("next-posts", "Nächste Beiträge") },
 	}),
 };
 ---
@@ -146,7 +148,9 @@ const paginationProps = {
 		{
 			seriesPosts.length > 0 && (
 				<aside class="mb-8 rounded-xl border-2 border-accent/30 bg-accent/5 p-5 print:hidden" aria-label="Inhaltsverzeichnis der Serie">
-					<h2 class="mb-3 text-lg font-bold text-accent-2">Inhalt der Serie</h2>
+					<h2 class="mb-3 text-lg font-bold text-accent-2">
+						{SERIES_TOC_TITLES[collection] ?? "Inhalt der Serie"}
+					</h2>
 					<ol class="list-decimal space-y-1 ps-5">
 						{seriesPosts.map((post) => (
 							<li>
@@ -160,7 +164,7 @@ const paginationProps = {
 			)
 		}
 		<div class="listing-grid">
-			<section aria-label="Blog post list" class="col-span-3 print:col-span-full">
+			<section aria-label={t("post-list-label", "Liste der Blogbeiträge")} class="col-span-3 print:col-span-full">
 				{
 					FULL_PREVIEW_COLLECTIONS.includes(collection) ? (
 						/* Full preview (stream) mode for full-preview collections */
@@ -210,7 +214,7 @@ const paginationProps = {
 					<aside class="col-span-3 sm:col-span-1 print:hidden">
 						<h2 class="listing-section-heading">
 							<Icon class="h-6 w-6" name={"tag-multiple"} aria-hidden="true" focusable="false" />
-							Tags
+							{t("tags-heading", "Tags")}
 						</h2>
 						<ul class="flex flex-wrap gap-2">
 							{uniqueTags.map((tag) => (
@@ -221,7 +225,7 @@ const paginationProps = {
 											true,
 										)}`}
 										href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-										aria-label={`View all posts with the tag: ${tag.name}`}
+										aria-label={`${t("view-tag", "Alle Beiträge mit dem Tag")}: ${tag.name}`}
 									>
 										{tag.name}
 										<span class="ml-2 rounded-sm bg-gray-100 px-1 text-xs text-rose-800 dark:bg-gray-800 dark:text-rose-300">
@@ -232,8 +236,8 @@ const paginationProps = {
 							))}
 						</ul>
 						<span class="mt-4 block sm:text-end">
-							<a class="view-all-link" href={getNavLink("/tags/")} aria-label="View all tags">
-								View all
+							<a class="view-all-link" href={getNavLink("/tags/")} aria-label={t("view-all-tags", "Alle Tags ansehen")}>
+								{t("view-all", "Alle ansehen")}
 								<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
 							</a>
 						</span>
@@ -248,13 +252,13 @@ const paginationProps = {
 				<button
 					id="to-top-btn"
 					class="fixed end-4 bottom-8 z-30 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-[color,background-color,border-color,transform,opacity] duration-200 ease-out hover:border-zinc-400 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12 dark:bg-zinc-700 print:hidden"
-					aria-label="Back to Top"
+					aria-label={t("back-to-top", "Nach oben")}
 					data-show="false"
 				>
 					<Icon
 						name={"to-top"}
 						class="h-6 w-6"
-						aria-label="Go Back to Top"
+						aria-label={t("go-back-to-top", "Zurück nach oben")}
 						stroke-linecap="round"
 					/>
 				</button>

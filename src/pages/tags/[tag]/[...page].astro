@@ -11,6 +11,7 @@ import {
 	HIDE_UNDERSCORE_SLUGS_IN_LISTS,
 	NUMBER_OF_POSTS_PER_PAGE,
 	LISTING_VIEW,
+	t,
 } from "@/constants";
 import { getNavLink } from "@/lib/blog-helpers";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
@@ -61,7 +62,7 @@ const { page, tag, description, color, count } = Astro.props as Props;
 
 const meta = {
 	title: `Tag: ${tag}`,
-	description: description || `View all posts with the tag - ${tag}`,
+	description: description || `${t("tag-page-description", "Alle Beiträge mit dem Tag")} - ${tag}`,
 	ogImage: "/og-image/tagpage---" + tag + ".png",
 };
 

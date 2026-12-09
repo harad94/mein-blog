@@ -210,6 +210,7 @@ export default (): AstroIntegration => ({
   --color-accent-2: var(--theme-accent-2);
   --color-quote: var(--theme-quote);
   --color-popover-bg: var(--theme-popover-bg);
+  --color-pinned: #d50b0d;
 ${colorDefinitions}
 }
 
