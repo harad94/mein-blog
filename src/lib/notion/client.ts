@@ -1182,24 +1182,6 @@ export async function hasCustomAuthors(): Promise<boolean> {
 }
 
 /**
- * Get unique authors from a list of posts
- */
-export function getUniqueAuthors(posts: Post[]): AuthorProperty[] {
-	const authorNames: string[] = [];
-	return posts
-		.filter((post) => post.Authors !== undefined)
-		.flatMap((post) => post.Authors || [])
-		.reduce((acc, author) => {
-			if (!authorNames.includes(author.name)) {
-				acc.push(author);
-				authorNames.push(author.name);
-			}
-			return acc;
-		}, [] as AuthorProperty[])
-		.sort((a: AuthorProperty, b: AuthorProperty) => a.name.localeCompare(b.name));
-}
-
-/**
  * Get all authors with their post counts.
  * Mirrors the getAllTagsWithCounts pattern.
  */

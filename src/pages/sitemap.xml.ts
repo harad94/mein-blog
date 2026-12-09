@@ -59,7 +59,6 @@ export const GET = async () => {
   ${combinedEntries}
 </urlset>`;
 
-	// return { body: sitemap };
 	return new Response(sitemap, {
 		headers: {
 			"Content-Type": "text/xml",
