@@ -188,7 +188,13 @@ export default defineConfig({
 		DeleteBuildCache(),
 	],
 	image: {
-		remotePatterns: [{}],
+		// Only known hosts for remote images (Notion file storage, Unsplash, GitHub/Twitter avatars)
+		remotePatterns: [
+			{ hostname: "prod-files-secure.s3.us-west-2.amazonaws.com" },
+			{ hostname: "images.unsplash.com" },
+			{ hostname: "avatars.githubusercontent.com" },
+			{ hostname: "pbs.twimg.com" },
+		],
 	},
 	prefetch: true,
 	vite: {
