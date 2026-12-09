@@ -926,6 +926,7 @@ export function extractPageContent(
 
 	// Tracking for citations
 	const keyToIndex = new Map<string, number>();
+	const seenCitationKeys = new Set<string>(); // keys seen at all (index is only set for simplified-ieee)
 	const keyToMainContentIndex = new Map<string, number>(); // Track first appearance in main content
 	let firstAppearanceCounter = 0;
 	let firstAppearanceInMainContentCounter = 0;
@@ -954,7 +955,7 @@ export function extractPageContent(
 			block.Citations.forEach((citation) => {
 				const key = citation.Key;
 
-				if (keyToIndex.has(key)) {
+				if (seenCitationKeys.has(key)) {
 					// Already seen this key - reuse existing index
 					const existingIndex = keyToIndex.get(key)!;
 					citation.Index = existingIndex; // MUTATE directly
@@ -984,6 +985,7 @@ export function extractPageContent(
 				} else {
 					// First time seeing this key - assign new index
 					firstAppearanceCounter++;
+					seenCitationKeys.add(key);
 					const index =
 						BIBLIOGRAPHY_STYLE === "simplified-ieee" ? firstAppearanceCounter : undefined;
 
