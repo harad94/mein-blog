@@ -3,16 +3,17 @@ import { Image } from "astro:assets";
 
 import PageLayout from "@/layouts/Base.astro";
 import img404 from "@/assets/404-Error-with-a-cute-animal-amico.svg";
+import { t } from "@/constants";
 
 const meta = {
-	title: "Oops! You found a missing page!",
-	description: "Oops! It looks like this page is lost in space!",
+	title: t("404-meta-title", "Ups! Diese Seite haben wir nicht gefunden!"),
+	description: t("404-meta-description", "Ups! Diese Seite scheint verloren im Weltraum zu sein!"),
 };
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-6">404 | Oops something went wrong</h1>
-	<p class="mb-8">Please use the navigation to find your way back</p>
+	<h1 class="title mb-6">{t("404-title", "404 | Ups, da ist etwas schiefgelaufen")}</h1>
+	<p class="mb-8">Bitte nutze die Navigation, um zurückzufinden</p>
 	<div class="my-4 grid justify-center">
 		<Image loading="eager" src={img404} alt="A cat is lost!" />
 	</div>

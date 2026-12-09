@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getAllPosts, getDataSource } from "@/lib/notion/client";
 import { getNavLink, resolvePostHref } from "@/lib/blog-helpers";
-import { HIDE_UNDERSCORE_SLUGS_IN_LISTS, AUTHOR, BUILD_FOLDER_PATHS } from "@/constants";
+import { HIDE_UNDERSCORE_SLUGS_IN_LISTS, AUTHOR, BUILD_FOLDER_PATHS, t } from "@/constants";
 import { getDateObject } from "@/utils";
 import { renderFeedEntries } from "@/lib/rss-page";
 import "@/styles/rss.css";
@@ -49,23 +49,33 @@ const entries = feedPosts.map((post) => {
 			<p>{database.Description}</p>
 			<div class="feed-info">
 				<p>
-					📫 <strong>Subscribe to this RSS feed</strong> to stay updated with the latest content!
+					📫 <strong>{t("subscribe-rss", "Diesem RSS-Feed abonnieren")}</strong>{" "}
+					{t("rss-subscribe-hint", "damit du über neue Beiträge auf dem Laufenden bleibst!")}
 				</p>
-				<p>🔗 Home Link: <a href={homeUrl}>{homeUrl}</a></p>
+				<p>🔗 {t("rss-home-link", "Home-Link")}: <a href={homeUrl}>{homeUrl}</a></p>
 				<p>
-					🔗 Feed URL: <button
+					🔗 {t("rss-feed-url", "Feed-URL")}: <button
 						type="button"
 						id="feed-url"
-						aria-label="Copy RSS feed URL"
-						title="Click to copy feed URL">{feedUrl}</button
+						aria-label={t("copy-feed-url", "Feed-URL kopieren")}
+						title={t("copy-feed-url", "Feed-URL kopieren")}>{feedUrl}</button
 					>
-					<button class="copy-button" type="button" id="copy-button" aria-label="Copy feed URL"
+					<button class="copy-button" type="button" id="copy-button" aria-label={t("copy-feed-url", "Feed-URL kopieren")}
 						>📋</button
 					>
-					<span class="copy-status" id="copy-status" role="status"></span>
+					<span
+						class="copy-status"
+						id="copy-status"
+						role="status"
+						data-copied={t("rss-copied", "Kopiert!")}
+						data-copy-failed={t(
+							"rss-copy-failed",
+							"Kopieren fehlgeschlagen. Bitte die Feed-URL oben markieren und kopieren."
+						)}
+					></span>
 				</p>
-				<p>🕒 Last Updated: <span id="feed-last-updated">{new Date().toUTCString()}</span></p>
-				{AUTHOR && <p>✍️ Author: {AUTHOR}</p>}
+				<p>🕒 {t("rss-last-updated", "Zuletzt aktualisiert")}: <span id="feed-last-updated">{new Date().toUTCString()}</span></p>
+				{AUTHOR && <p>✍️ {t("rss-author", "Autor:in")}: {AUTHOR}</p>}
 			</div>
 		</div>
 		<main class="container" id="feed-entries" set:html={renderFeedEntries(entries)} />
@@ -80,7 +90,7 @@ const entries = feedPosts.map((post) => {
 				button.textContent = "✅";
 				button.classList.add("copied");
 				status.classList.remove("copy-error");
-				status.textContent = "Copied!";
+				status.textContent = status.dataset.copied ?? "Kopiert!";
 				resetTimer = setTimeout(() => {
 					button.textContent = "📋";
 					button.classList.remove("copied");
@@ -100,7 +110,9 @@ const entries = feedPosts.map((post) => {
 					showCopied();
 				} catch {
 					status.classList.add("copy-error");
-					status.textContent = "Could not copy. Select and copy the feed URL above.";
+					status.textContent =
+						status.dataset.copyFailed ??
+						"Kopieren fehlgeschlagen. Bitte die Feed-URL oben markieren und kopieren.";
 				}
 			};
 			button?.addEventListener("click", copyFeedUrl);

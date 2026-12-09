@@ -4,7 +4,7 @@ import { getNavLink } from "@/lib/blog-helpers";
 import { getAllAuthorsWithCounts, shouldShowAuthors } from "@/lib/notion/client";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
 import { slugify } from "@/utils";
-import { AUTHORS_CONFIG } from "@/constants";
+import { AUTHORS_CONFIG, t } from "@/constants";
 import { siteInfo } from "@/site.config";
 
 // Check if we should show authors
@@ -17,14 +17,14 @@ if (!showAuthors || !AUTHORS_CONFIG.enableAuthorPages) {
 const allAuthors = await getAllAuthorsWithCounts();
 
 const meta = {
-	title: "All Authors",
-	description: "View all authors who have contributed to our content",
+	title: t("all-authors", "Alle Autor:innen"),
+	description: t("authors-index-description", "Alle Autor:innen, die zu diesem Blog beigetragen haben"),
 	ogImage: "/og-image/authorsindex---index.png",
 };
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title text-accent-2 mb-6">Authors</h1>
+	<h1 class="title text-accent-2 mb-6">{t("all-authors", "Alle Autor:innen")}</h1>
 	<div class="grid grid-cols-2 place-items-center-safe gap-4 sm:grid-cols-4">
 		{
 			allAuthors.map((author) => {
@@ -37,8 +37,8 @@ const meta = {
 						<a
 							class="inline-block"
 							href={getNavLink("/authors/" + slugify(author.name) + "/")}
-							title={`View posts by ${author.name}`}
-							aria-label={`View posts by ${author.name}`}
+							title={`${t("view-author-posts", "Beiträge von")} ${author.name}`}
+							aria-label={`${t("view-author-posts", "Beiträge von")} ${author.name}`}
 							data-astro-prefetch
 						>
 							<span

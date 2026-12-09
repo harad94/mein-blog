@@ -4,12 +4,13 @@ import noSearchMatchesImage from "@/assets/no-search-matches-cat-in-bag.svg";
 import { getAllPosts } from "@/lib/notion/client";
 import { resolvePostHref, getNotionImage } from "@/lib/blog-helpers";
 import { getImage, Image } from "astro:assets";
+import { t } from "@/constants";
 
 const baseUrl = import.meta.env.BASE_URL;
 const pagefindBundlePath = `${baseUrl.replace(/\/$/, "")}/pagefind/`;
 const gotoIndexUrl = `${baseUrl.replace(/\/$/, "")}/search-pages.json`;
-const searchPlaceholder = "Tip: Press ⌘K or ^K to open search, or / to go to a page";
-const compactSearchPlaceholder = "Search, or / to go to a page";
+const searchPlaceholder = t("search-placeholder", "Tipp: ⌘K oder ^K für die Suche, / für eine Seite");
+const compactSearchPlaceholder = t("search-placeholder-compact", "Suchen, oder / für eine Seite");
 const pinnedPost = (await getAllPosts()).find((post) => post.Pinned && !post.Slug.startsWith("_"));
 const pinnedIcon = pinnedPost?.Icon;
 const pinnedIconEmoji = pinnedIcon && "Emoji" in pinnedIcon ? pinnedIcon.Emoji : "";
@@ -117,8 +118,8 @@ try {
 											alt=""
 										/>
 										<div class="webtrotion-search-empty-state-copy">
-											<p class="webtrotion-search-empty-state-title">No results found</p>
-											<p>Try a different term or clear a filter to see more.</p>
+											<p class="webtrotion-search-empty-state-title">{t("search-no-results", "Keine Ergebnisse gefunden")}</p>
+											<p>{t("search-no-results-hint", "Versuche einen anderen Begriff oder entferne einen Filter.")}</p>
 										</div>
 									</div>
 								</section>

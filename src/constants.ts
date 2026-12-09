@@ -393,6 +393,10 @@ export const LISTING_VIEW: "list" | "gallery" =
 export const SERIES_TOC_TITLES: Record<string, string> =
 	key_value_from_json?.["collections-and-listings"]?.["series-toc-titles"] || {};
 
+// Central UI strings (German by default, overridable via "ui-strings" in constants-config.json5)
+export const UI_STRINGS: Record<string, string> = key_value_from_json?.["ui-strings"] || {};
+export const t = (key: string, fallback = ""): string => UI_STRINGS[key] ?? fallback;
+
 export const GOOGLE_SEARCH_CONSOLE_META_TAG =
 	key_value_from_json?.tracking?.["google-search-console-html-tag"] || null;
 

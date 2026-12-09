@@ -10,6 +10,7 @@ import {
 	HIDE_UNDERSCORE_SLUGS_IN_LISTS,
 	NUMBER_OF_POSTS_PER_PAGE,
 	LISTING_VIEW,
+	t,
 } from "@/constants";
 import { getNavLink } from "@/lib/blog-helpers";
 import Icon from "@/components/ui/Icon.astro";
@@ -30,8 +31,8 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page, uniqueTags } = Astro.props;
 
 const meta = {
-	title: "Posts",
-	description: "Read my collection of posts and the things that interest me",
+	title: t("posts-heading", "Beiträge"),
+	description: t("posts-index-description", "Alle Beiträge und Themen, die mich interessieren"),
 	ogImage: "/og-image/postsindex---index.png",
 };
 
@@ -39,20 +40,20 @@ const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
 			url: getNavLink(page.url.prev),
-			text: "Previous Posts",
+			text: t("previous-posts", "Vorherige Beiträge"),
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
 			url: getNavLink(page.url.next),
-			text: "Next Posts",
+			text: t("next-posts", "Nächste Beiträge"),
 		},
 	}),
 };
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-6">Posts</h1>
+	<h1 class="title mb-6">{t("posts-heading", "Beiträge")}</h1>
 	<div class="listing-grid">
 		<section aria-label="Blog post list" class="col-span-3 print:col-span-full">
 			{
@@ -91,7 +92,7 @@ const paginationProps = {
 									)}`}
 									href={getNavLink("/tags/" + slugify(tag.name) + "/")}
 									data-astro-prefetch
-									aria-label={`View all posts with the tag: ${tag.name}`}
+									aria-label={`${t("view-tag", "Alle Beiträge mit dem Tag")}: ${tag.name}`}
 								>
 									{tag.name}
 									<span class="ml-2 rounded-sm bg-gray-100 px-1 text-xs text-rose-800 dark:bg-gray-800 dark:text-rose-300">
@@ -102,8 +103,8 @@ const paginationProps = {
 						))}
 					</ul>
 					<span class="mt-4 block sm:text-end">
-						<a class="view-all-link" href={getNavLink("/tags/")} aria-label="View all tags">
-							View all
+						<a class="view-all-link" href={getNavLink("/tags/")} aria-label={t("view-all-tags", "Alle Tags ansehen")}>
+							{t("view-all", "Alle ansehen")}
 							<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
 						</a>
 					</span>

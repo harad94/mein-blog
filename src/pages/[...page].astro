@@ -23,6 +23,7 @@ import {
 	BIBTEX_CITATIONS_ENABLED,
 	MARKDOWN_EXPORT_ENABLED,
 	LISTING_VIEW,
+	t,
 } from "@/constants";
 import PostPreview from "@/components/listing-layout/PostPreview.astro";
 import PostCardGallery from "@/components/listing-layout/PostCardGallery.astro";
@@ -157,7 +158,7 @@ if (pageFound && page.Slug === HOME_PAGE_SLUG && RECENT_POSTS_ON_HOME_PAGE) {
 	recent_posts = recent_posts.slice(0, 5);
 	if (recent_posts) {
 		headings.push({
-			text: "Recent Posts",
+			text: t("recent-posts", "Neueste Beiträge"),
 			slug: "auto-recent-posts",
 			depth: 1,
 			subheadings: [],
@@ -207,9 +208,9 @@ if (pageFound && page.Slug === HOME_PAGE_SLUG && RECENT_POSTS_ON_HOME_PAGE) {
 				{RECENT_POSTS_ON_HOME_PAGE && recent_posts && (
 					<div class="reading-column">
 						<h2 id="auto-recent-posts" class="hasId">
-							<strong class="font-semibold">Recent Posts</strong>
+							<strong class="font-semibold">{t("recent-posts", "Neueste Beiträge")}</strong>
 						</h2>
-						<section aria-label="Recent posts list">
+						<section aria-label={t("recent-posts", "Neueste Beiträge") + " Liste"}>
 							{LISTING_VIEW === "gallery" ? (
 								<div class="gallery-grid">
 									{recent_posts.map((post) => (
@@ -226,8 +227,8 @@ if (pageFound && page.Slug === HOME_PAGE_SLUG && RECENT_POSTS_ON_HOME_PAGE) {
 								</ul>
 							)}
 							<span class="mt-4 block sm:text-end">
-								<a class="view-all-link" href={getNavLink("/posts/")} aria-label="View all posts" data-astro-prefetch>
-									View all
+								<a class="view-all-link" href={getNavLink("/posts/")} aria-label={t("view-all-posts", "Alle Beiträge ansehen")} data-astro-prefetch>
+									{t("view-all", "Alle ansehen")}
 									<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
 								</a>
 							</span>
@@ -236,8 +237,8 @@ if (pageFound && page.Slug === HOME_PAGE_SLUG && RECENT_POSTS_ON_HOME_PAGE) {
 				)}
 			</PageLayout>
 
-			<button id="to-top-btn" class="to-top-btn" aria-label="Back to Top" data-show="false">
-				<Icon name={"to-top"} class="h-6 w-6" aria-label="Go Back to Top" stroke-linecap="round" />
+			<button id="to-top-btn" class="to-top-btn" aria-label={t("back-to-top", "Nach oben")} data-show="false">
+				<Icon name={"to-top"} class="h-6 w-6" aria-label={t("go-back-to-top", "Zurück nach oben")} stroke-linecap="round" />
 			</button>
 			{MARKDOWN_EXPORT_ENABLED && page.Slug !== HOME_PAGE_SLUG && (
 				<CopyMarkdownButton class="copy-floating-btn" buttonClass="justify-center" />

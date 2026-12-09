@@ -2,10 +2,11 @@
 import PageLayout from "@/layouts/Base.astro";
 import { getNavLink } from "@/lib/blog-helpers";
 import { getCollectionsWDesc, slugify } from "@/utils";
+import { t } from "@/constants";
 
 const meta = {
-	title: "All Collections",
-	description: "A list of all the collections for my posts",
+	title: t("all-collections", "Alle Ressorts"),
+	description: t("collections-index-description", "Alle Ressorts im Überblick"),
 	ogImage: "/og-image/collectionsindex---index.png",
 };
 
@@ -13,7 +14,7 @@ const collections = await getCollectionsWDesc();
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-6">Collections</h1>
+	<h1 class="title mb-6">{t("all-collections", "Alle Ressorts")}</h1>
 	<ul class="space-y-4">
 		{
 			collections!.map(({ name, description }) => (
@@ -22,9 +23,9 @@ const collections = await getCollectionsWDesc();
 						<a
 							class="site-page-link inline-block"
 							href={getNavLink("/collections/" + slugify(name) + "/")}
-							title={`View posts within collection: ${name}`}
+							title={`${t("view-collection", "Beiträge im Ressort")}: ${name}`}
 							data-astro-prefetch
-							aria-label={`View posts within collection: ${name}`}
+							aria-label={`${t("view-collection", "Beiträge im Ressort")}: ${name}`}
 						>
 							{name}
 						</a>
