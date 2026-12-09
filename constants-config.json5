@@ -57,13 +57,16 @@
 		// "list" (default): Traditional vertical list with title, date, excerpt, and tags.
 		// "gallery": Card-based grid layout with FeaturedImage thumbnails (bankeronwheels-like card grid).
 		"listing-view": "gallery",
+		// Optional per-collection title for the series TOC box on collection pages (shown when posts have a Rank).
+		// Key = collection name, value = heading text. Collections not listed fall back to "Inhalt der Serie".
+		"series-toc-titles": {
+			Finanzen: "Der Einstieg in deine persönlichen Finanzen",
+		},
 	},
 
 	// === Theme Customization ===
 	// Customize the look and feel of your site, including colors and fonts.
 	theme: {
-		// Currently only the classic theme is supported and available. Changing this changes nothing.
-		preset: "classic",
 		// Define your site's color palette.
 		// Colors MUST be in RGB format, with spaces between numbers (e.g., "255 255 255").
 		colors: {
@@ -236,11 +239,6 @@
 		"html-render": "<!DOCTYPE html> <!-- iframe -->",
 		// In a Notion code block, starting with this text will inject the rest of the content directly as raw HTML.
 		"html-inject": "<!DOCTYPE html> <!-- inject -->",
-		// This feature is currently not implemented.
-		"expressive-code": {
-			start: "<<expressive-code-start>>",
-			end: "<<expressive-code-end>>",
-		},
 		// Triggers advanced syntax highlighting features via Shiki transformers. See documentation https://shiki.style/packages/transformers for details
 		"shiki-transform": "<<shiki-transform>>",
 		// In a Notion markdown code block, starting with this text treats the rest as MDX that will be compiled and injected.
@@ -377,5 +375,13 @@
 	// Create redirects for old URLs to new URLs. Useful for SEO when migrating content.
 	// Format: "/old-path": "/new-path"
 	// Example: "/my-old-post.html": "/posts/my-new-post-slug/"
-	redirects: {},
+	redirects: {
+		// Ressorts umbenannt (kurze Namen in der Navigation)
+		"/collections/der-mann-und-die-finanzen": "/collections/finanzen",
+		"/collections/der-mann-und-die-kultur": "/collections/",
+		// Kultur ist vorerst zurückgestellt (Posts unveröffentlicht)
+		"/collections/kultur": "/collections/",
+		// "Der Mann und die Zukunft" wurde aufgelöst in KI und Arbeit
+		"/collections/der-mann-und-die-zukunft": "/collections/",
+	},
 }

@@ -413,7 +413,7 @@ export const getNavLink = (nav: string) => {
 export const normalizeNavPath = (inputPath: string, basePath = import.meta.env.BASE_URL) => {
 	const base = (basePath || "").replace(/\/+$/, "");
 	let out = inputPath || "/";
-	if (base && out.startsWith(base)) {
+	if (base && (out === base || out.startsWith(base + "/"))) {
 		out = out.slice(base.length) || "/";
 	}
 	out = out.replace(/\/+$/, "");

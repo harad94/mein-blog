@@ -15,6 +15,7 @@ import {
 	NUMBER_OF_POSTS_PER_PAGE,
 	LAST_BUILD_TIME,
 	LISTING_VIEW,
+	SERIES_TOC_TITLES,
 } from "@/constants";
 import {
 	getNavLink,
@@ -146,7 +147,9 @@ const paginationProps = {
 		{
 			seriesPosts.length > 0 && (
 				<aside class="mb-8 rounded-xl border-2 border-accent/30 bg-accent/5 p-5 print:hidden" aria-label="Inhaltsverzeichnis der Serie">
-					<h2 class="mb-3 text-lg font-bold text-accent-2">Inhalt der Serie</h2>
+					<h2 class="mb-3 text-lg font-bold text-accent-2">
+						{SERIES_TOC_TITLES[collection] ?? "Inhalt der Serie"}
+					</h2>
 					<ol class="list-decimal space-y-1 ps-5">
 						{seriesPosts.map((post) => (
 							<li>
