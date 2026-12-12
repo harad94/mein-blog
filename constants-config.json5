@@ -208,7 +208,7 @@
 		// For verifying site ownership with Google.
 		// Paste the 'content' attribute from the meta tag provided by Google Search Console.
 		// e.g., <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -> "YOUR_CODE_HERE"
-		"google-search-console-html-tag": "",
+		"google-search-console-html-tag": "bwEb1lbYywI33DpMJ9KrNWNObjyKOyPijmiXcGCCUEs",
 	},
 
 	// === Open Graph Image Generation ===
@@ -424,6 +424,8 @@
 	// Format: "/old-path": "/new-path"
 	// Example: "/my-old-post.html": "/posts/my-new-post-slug/"
 	redirects: {
+		// Slug umbenannt: „Backtest“ → „Rückrechnung“
+		"/posts/gerd-kommer-multi-asset-etf-vs-kroijer-backtest/": "/posts/gerd-kommer-multi-asset-etf-vs-kroijer-rueckrechnung/",
 		// Ressorts umbenannt (kurze Namen in der Navigation)
 		"/collections/der-mann-und-die-finanzen": "/collections/finanzen",
 		"/collections/der-mann-und-die-kultur": "/collections/",
@@ -433,3 +435,4 @@
 		"/collections/der-mann-und-die-zukunft": "/collections/",
 	},
 }
+

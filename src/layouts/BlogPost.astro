@@ -7,6 +7,7 @@ import type { Post } from "@/lib/interfaces";
 import type { Heading } from "@/types";
 import PostComments from "@/components/auto-added-sections/PostComments.astro";
 import { INTERLINKED_CONTENT, t } from "@/constants";
+import { siteInfo } from "@/siteInfo";
 import { adjustedFootnotesConfig } from "@/lib/notion/client";
 import InterlinkedContentSection from "@/components/auto-added-sections/interlinked-content/InterlinkedContentSection.astro";
 import Icon from "@/components/ui/Icon.astro";
@@ -68,6 +69,16 @@ const getMetaAuthor = (): string | undefined => {
 	return undefined;
 };
 const metaAuthor = getMetaAuthor();
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.Title,
+        description: post.Excerpt || siteInfo.description,
+        ...(articleDate ? { datePublished: articleDate } : {}),
+        author: { "@type": "Person", name: metaAuthor || siteInfo.author || "Hannes Radinger" },
+        image: new URL(socialImage, Astro.site).toString(),
+        mainEntityOfPage: { "@type": "WebPage", "@id": new URL(Astro.url.pathname, Astro.site).toString() },
+      };
 ---
 
 <BaseLayout
@@ -80,6 +91,7 @@ const metaAuthor = getMetaAuthor();
 		hasMarkdownAlternate,
 	}}
 >
+	      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	<div class="reading-column">
 		<article class="break-words" data-pagefind-body>
 			<PagefindIconMetadata post={post} />
@@ -135,3 +147,4 @@ const metaAuthor = getMetaAuthor();
 		if (targetHeader) observer.observe(targetHeader);
 	});
 </script>
+
