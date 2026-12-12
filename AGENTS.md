@@ -22,3 +22,12 @@ Stehender Kontext für Vibe — gilt für jede Sitzung in diesem Repo, nicht jed
 
 - **Voice-Profil:** `/Users/hannes/Podcast/00_Podcast-Profil/stimme-learnings.md` — lebende Sammelstelle seiner Handschrift (Vorher-Nachher-Paare aus seinen eigenen Änderungen). Prozess-/Qualitätsregeln: `/Users/hannes/Podcast/99_Verwaltung/MISTRAL.md`.
 - **Workflow:** Vor jedem neuen Text `stimme-learnings.md` lesen und den Entwurf dagegen abgleichen (Ansprache, Satzbau, Wortwahl, Zahlen, Anfänge/Schlüsse, Negativliste). Nach jeder Überarbeitung durch Hannes die Learnings mit neuem Vorher-Nachher-Paar pflegen; Lieferfassung nie überschreiben; Stand-Zeile aktualisieren.
+
+## Cover-Pipeline (verbindlich ab 12.12.2026)
+
+- **Jeder neue Beitrag bekommt direkt beim Anlegen ein Cover** (Vibe rendert es mit, bevor die Notion-Seite veröffentlicht wird).
+- Pipeline: `node scripts/make-cover.mjs <slug> <symbol> "<LABEL>"` im Repo `mein-blog` rendert `public/images/covers/<slug>.svg` (Bearbeitungsquelle) und `<slug>.png` (1600×900 via sharp, für CMS/og).
+- **Format: PNG als FeaturedImage/Cover** (SVG rendert im CMS nicht zuverlässig); URL-Muster wie bestehende Beiträge: `https://raw.githubusercontent.com/harad94/mein-blog/main/public/images/covers/<slug>.png` — Datei nach `main` pushen, sonst 404.
+- **Bildsprache immer klar erkennbar als Bauhaus / ital. Futurismus:** Palette Creme `#F5EFE3`, Tinte `#0F172A`, Rot `#CE3A28`, Gelb `#F2B705`, Blau `#2563EB`; Canvas 800×450; gelber Kreis oben rechts, zwei Diagonalen, rote Akzentlinie oben links, Bodenleiste mit Dreieck/Quadrat/Kreis, kurzes Label unten rechts (fett, letter-spacing 3, uppercase).
+- Template: `public/images/cover-template.svg`; Symbole: `scripts/covers/symbols.json` (neue Symbole erlaubt, müssen ins Raster passen: mittig ca. x 250–540, y 130–330, nicht über die Bodenleiste y>375 und nicht in den gelben Kreis oben rechts).
+- Bestehende Cover nicht anfassen (nur auf ausdrückliche Anweisung von Hannes).
