@@ -206,6 +206,13 @@
 		// When enabled, displays a low-opacity tinted banner behind the title/date/tags area
 		// using the Cover image (only when a Cover image exists).
 		"cover-as-hero-background": true,
+		// Base font size (mobile / from the sm breakpoint up)
+		"base-font-size-mobile": "14px",
+		"base-font-size-sm": "16px",
+		// Gallery grid layout (Tailwind classes, e.g. change column counts per breakpoint)
+		"gallery-grid-class": "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
+		// TOC popover box sizing (Tailwind classes: max-height + width, incl. sm variant)
+		"toc-box-sizing": "max-h-[55vh] w-76 sm:max-h-[68vh]",
 	},
 
 	// === Social Media Links ===

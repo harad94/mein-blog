@@ -49,6 +49,13 @@ export default (): AstroIntegration => ({
 			const fontSerif = "var(--font-serif, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif)";
 			const fontMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace)";
 
+			// Design parameters (overridable via "theme" in constants-config.json5)
+			const baseFontSizeMobile = theme_config?.["base-font-size-mobile"] || "14px";
+			const baseFontSizeSm = theme_config?.["base-font-size-sm"] || "16px";
+			const galleryGridClass =
+				theme_config?.["gallery-grid-class"] || "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3";
+			const tocBoxSizing = theme_config?.["toc-box-sizing"] || "max-h-[55vh] w-76 sm:max-h-[68vh]";
+
 			const isMarkdownEnabled = key_value_from_json["block-rendering"]?.["process-content-to-markdown"] === true;
 			const tocContainerBottom = isMarkdownEnabled ? "bottom-52" : "bottom-40";
 			const bottomTocButtonBottom = isMarkdownEnabled ? "bottom-20" : "bottom-8";
@@ -228,10 +235,10 @@ ${createCssVariables("dark")}
   html {
     @apply scroll-smooth;
     scrollbar-gutter: stable;
-    font-size: 14px;
+    font-size: ${baseFontSizeMobile};
 
     @variant sm {
-      font-size: 16px;
+      font-size: ${baseFontSizeSm};
     }
   }
 
@@ -977,7 +984,7 @@ ${createCssVariables("dark")}
   }
 
   .toc-content {
-    @apply border-accent/10 bg-bgColor shadow-accent/5 absolute right-1 bottom-0 max-h-[55vh] w-76 overflow-y-auto rounded-xl border p-2 shadow-xl transition-[opacity,transform] duration-200 ease-out sm:top-0 sm:bottom-auto sm:max-h-[68vh];
+    @apply border-accent/10 bg-bgColor shadow-accent/5 absolute right-1 bottom-0 ${tocBoxSizing} overflow-y-auto rounded-xl border p-2 shadow-xl transition-[opacity,transform] duration-200 ease-out sm:top-0 sm:bottom-auto;
   }
 
   .toc-link {
@@ -3065,7 +3072,7 @@ html.dark :not(.datatable-ascending):not(.datatable-descending)>.datatable-sorte
 
 /* Gallery Grid Layout - 1 col sm, 2 cols md, 3 cols lg */
 .gallery-grid {
-  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3;
+  @apply ${galleryGridClass};
 }
 
 /* Post Card for Gallery View */
