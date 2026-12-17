@@ -2,6 +2,7 @@
 import * as interfaces from "@/lib/interfaces.ts";
 import RichText from "@/components/notion-blocks/RichText.astro";
 import NotionBlocks from "@/components/NotionBlocks.astro";
+import { t } from "@/constants";
 
 export interface Props {
 	block: interfaces.Block;
@@ -34,7 +35,7 @@ const baseId = `notion-tab-${block.Id}`;
 			>
 				<div class="notion-tab-edge notion-tab-edge-left" aria-hidden="true" />
 				<div class="notion-tab-edge notion-tab-edge-right" aria-hidden="true" />
-				<div class="notion-tab-list" role="tablist" aria-label="Tab block" data-tab-list>
+				<div class="notion-tab-list" role="tablist" aria-label={t("tab-block", "Tab-Block")} data-tab-list>
 					{tabItems.map((tabItem, index) => {
 						const tabId = `${baseId}-tab-${tabItem.Id}`;
 						const panelId = `${baseId}-panel-${tabItem.Id}`;

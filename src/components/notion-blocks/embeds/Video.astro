@@ -5,7 +5,7 @@ import Caption from "@/components/notion-blocks/Caption.astro";
 import { filePath } from "@/lib/blog-helpers";
 import EmbedGeneric from "@/components/notion-blocks/embeds/EmbedGeneric.astro";
 import Icon from "@/components/ui/Icon.astro";
-import { ENABLE_LIGHTBOX, SHORTCODES } from "@/constants";
+import { ENABLE_LIGHTBOX, SHORTCODES, t } from "@/constants";
 import YouTube from "@/components/notion-blocks/embeds/YouTube.astro";
 import { joinPlainText, resolveLeadingMarker } from "@/utils/richtext-utils";
 
@@ -53,7 +53,7 @@ const youtubeVidIdTitle = isThisYoutubeURL ? await parseYouTubeVideoIdTitle(url!
 							href={videoUrl}
 							class="mediaglightbox no-rss media-expand-icon top-4 right-4"
 							data-description={plainTextCaption}
-							aria-label="Click to expand"
+							aria-label={t("click-to-expand", "Zum Vergrößern klicken")}
 						>
 							<Icon name={"expand"} class="inline h-6 w-6" aria-hidden="true" />
 						</a>

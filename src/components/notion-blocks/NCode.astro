@@ -1,7 +1,7 @@
 ---
 import * as interfaces from "@/lib/interfaces";
 import Caption from "@/components/notion-blocks/Caption.astro";
-import { ENABLE_LIGHTBOX, SHORTCODES, TRANSFORMER_FUNCTIONS_ARR, THEME } from "@/constants";
+import { ENABLE_LIGHTBOX, SHORTCODES, TRANSFORMER_FUNCTIONS_ARR, THEME, t } from "@/constants";
 import { highlightCodeToHtml } from "@/utils/shiki-highlighter";
 import Icon from "@/components/ui/Icon.astro";
 import { joinPlainText, resolveLeadingMarker } from "@/utils/richtext-utils";
@@ -250,7 +250,7 @@ const iframeLightboxId = `html-frame-lightbox-${block.Id}`;
 					class="embedglightbox html-frame-lightbox-trigger no-rss"
 					data-type="inline"
 					data-glightbox="type: inline; width: 100vw; height: 100vh;"
-					aria-label="Open HTML artifact in lightbox"
+					aria-label={t("open-lightbox", "In Lightbox öffnen")}
 				>
 					<Icon name={"expand"} class="h-6 w-6" aria-hidden="true" />
 				</a>
@@ -307,7 +307,7 @@ const iframeLightboxId = `html-frame-lightbox-${block.Id}`;
 									<button
 										type="button"
 										class="diagram-expand no-rss"
-										aria-label="Open diagram in lightbox"
+										aria-label={t("open-lightbox", "In Lightbox öffnen")}
 										title="Open diagram in lightbox"
 										hidden
 									>

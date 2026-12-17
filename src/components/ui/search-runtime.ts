@@ -19,6 +19,43 @@ import { getSvgIcon } from "@/utils/style-helpers";
 
 const SEARCH_INSTANCE = "webtrotion-search";
 
+// Client-side UI strings (German defaults). Overrides are injected by Search.astro
+// via the #search-ui-strings JSON script tag, which is filled from
+// constants-config.json5 ("ui-strings") at build time.
+const defaultUiStrings = {
+	navigate: "Navigation",
+	pinned: "Angepinnt",
+	filterPages: "Seiten",
+	filterCollections: "Ressorts",
+	filterTags: "Tags",
+	untitled: "Ohne Titel",
+	matchingSections: "Passende Abschnitte",
+	section: "Abschnitt",
+	selectResult: "Wähle ein Ergebnis oder einen passenden Abschnitt für die Vorschau",
+	noPreview: "Keine Vorschau verfügbar",
+	startTyping: "Tippe, um eine Ergebnis-Vorschau zu sehen",
+	searchPreview: "Suchvorschau",
+	pageResult: "Seiten-Ergebnis",
+	pinnedPost: "Angepinnter Beitrag",
+	pagePreview: "Seiten-Vorschau",
+	matchingSectionPreview: "Abschnitts-Vorschau",
+	matchingSection: "Passender Abschnitt",
+	inLabel: "In",
+	otherMatchingSections: "Weitere passende Abschnitte",
+};
+
+function readInjectedUiStrings(): Partial<typeof defaultUiStrings> {
+	if (typeof document === "undefined") return {};
+	try {
+		const el = document.getElementById("search-ui-strings");
+		return el?.textContent ? JSON.parse(el.textContent) : {};
+	} catch {
+		return {};
+	}
+}
+
+const S = { ...defaultUiStrings, ...readInjectedUiStrings() };
+
 // Inject the Pagefind component-ui stylesheet on demand (this module is only imported
 // on search intent) and expose a promise that resolves once it has actually applied.
 // The search UI waits on this before revealing the modal, so the popup never flashes
@@ -228,7 +265,7 @@ class WebtrotionSearchNavigation extends HTMLElement {
 
 		const label = document.createElement("p");
 		label.className = "webtrotion-search-navigation-label";
-		label.textContent = "Navigate";
+		label.textContent = S.navigate;
 		const list = document.createElement("ul");
 		list.className = "webtrotion-search-navigation-list";
 		for (const item of matches) {
@@ -265,7 +302,7 @@ class WebtrotionSearchNavigation extends HTMLElement {
 			pinned.className = "webtrotion-search-pinned";
 			const pinnedLabel = document.createElement("p");
 			pinnedLabel.className = "webtrotion-search-pinned-label";
-			pinnedLabel.textContent = "Pinned";
+			pinnedLabel.textContent = S.pinned;
 			const pinnedLink = document.createElement("a");
 			pinnedLink.className = "webtrotion-search-pinned-link";
 			pinnedLink.href = this.pinnedPost.url;
@@ -368,9 +405,9 @@ class WebtrotionSearchNavigation extends HTMLElement {
 		// Pages and posts share one section (they render alike); collections and
 		// tags each get their own. Only sections with matches are rendered.
 		const sections: Array<{ label: string; kinds: string[] }> = [
-			{ label: "Pages", kinds: ["page", "post"] },
-			{ label: "Collections", kinds: ["collection"] },
-			{ label: "Tags", kinds: ["tag"] },
+			{ label: S.filterPages, kinds: ["page", "post"] },
+			{ label: S.filterCollections, kinds: ["collection"] },
+			{ label: S.filterTags, kinds: ["tag"] },
 		];
 		// On the bare "/" (no term) each section is capped so the panel stays
 		// scannable; once the user types, the caps lift (bounded only by a global
@@ -582,7 +619,7 @@ class WebtrotionSearchResults extends HTMLElement {
 		const link = document.createElement("a");
 		link.className = "webtrotion-search-result-link";
 		link.href = data.meta?.url || data.url;
-		link.textContent = data.meta?.title || "Untitled";
+		link.textContent = data.meta?.title || S.untitled;
 		heading.append(link);
 		main.append(heading);
 
@@ -624,7 +661,7 @@ class WebtrotionSearchResults extends HTMLElement {
 	private renderSubResults(subResults: PagefindSubResult[]) {
 		const list = document.createElement("ul");
 		list.className = "webtrotion-search-subresults";
-		list.setAttribute("aria-label", "Matching sections");
+		list.setAttribute("aria-label", S.matchingSections);
 		for (const subResult of subResults) {
 			const item = document.createElement("li");
 			const link = document.createElement("a");
@@ -638,7 +675,7 @@ class WebtrotionSearchResults extends HTMLElement {
 			body.className = "webtrotion-search-subresult-body";
 			const title = document.createElement("span");
 			title.className = "webtrotion-search-subresult-title";
-			title.textContent = subResult.title || "Section";
+			title.textContent = subResult.title || S.section;
 			body.append(title);
 			if (subResult.excerpt) {
 				const excerpt = document.createElement("span");
@@ -731,8 +768,8 @@ class WebtrotionSearchPreview extends HTMLElement {
 			if (this.hasAttribute("data-preview-active")) {
 				this.renderEmpty(
 					this.latestResults.length
-						? "Select a result or matching section to preview it"
-						: "No preview available",
+						? S.selectResult
+						: S.noPreview,
 				);
 			}
 			return;
@@ -840,8 +877,8 @@ class WebtrotionSearchPreview extends HTMLElement {
 				this.resultDataByUrl.clear();
 				this.renderEmpty(
 					this.latestResults.length
-						? "Select a result or matching section to preview it"
-						: "No preview available",
+						? S.selectResult
+						: S.noPreview,
 				);
 			},
 			this,
@@ -931,17 +968,17 @@ class WebtrotionSearchPreview extends HTMLElement {
 		return subResults
 			.map(
 				(subresult) =>
-					`<li><span>${this.escapeHtml(subresult.title || "Section")}</span>${
+					`<li><span>${this.escapeHtml(subresult.title || S.section)}</span>${
 						subresult.excerpt ? `<p>${subresult.excerpt}</p>` : ""
 					}</li>`,
 			)
 			.join("");
 	}
 
-	private renderEmpty(message = "Start typing to preview a result") {
+	private renderEmpty(message = S.startTyping) {
 		this.removeAttribute("data-preview-active");
 		this.currentPreviewUrl = null;
-		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="Search preview">
+		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="${S.searchPreview}">
 			<p class="webtrotion-search-preview-empty">${message}</p>
 		</aside>`;
 	}
@@ -949,7 +986,7 @@ class WebtrotionSearchPreview extends HTMLElement {
 	private renderLoading() {
 		this.removeAttribute("data-preview-active");
 		this.currentPreviewUrl = null;
-		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="Search preview" aria-busy="true">
+		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="${S.searchPreview}" aria-busy="true">
 			<div class="webtrotion-search-preview-skeleton title"></div>
 			<div class="webtrotion-search-preview-skeleton line"></div>
 			<div class="webtrotion-search-preview-skeleton line short"></div>
@@ -959,11 +996,11 @@ class WebtrotionSearchPreview extends HTMLElement {
 	private renderResult(data: PagefindResultData) {
 		this.setAttribute("data-preview-active", "");
 		this.dataset.previewKind = "result";
-		const title = this.escapeHtml(data.meta?.title || "Untitled");
+		const title = this.escapeHtml(data.meta?.title || S.untitled);
 		const subResults = this.getDisplaySubResults(data, 4);
 
-		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="Search preview">
-			<p class="webtrotion-search-preview-kind">Page result</p>
+		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="${S.searchPreview}">
+			<p class="webtrotion-search-preview-kind">${S.pageResult}</p>
 			<h2 class="webtrotion-search-preview-title">${title}</h2>
 			${
 				subResults.length
@@ -977,10 +1014,10 @@ class WebtrotionSearchPreview extends HTMLElement {
 		this.setAttribute("data-preview-active", "");
 		this.dataset.previewKind = "pinned";
 		this.currentPreviewUrl = this.normalizeUrl(link.getAttribute("href") || "");
-		const title = this.escapeHtml(link.dataset.pinnedTitle || "Untitled");
+		const title = this.escapeHtml(link.dataset.pinnedTitle || S.untitled);
 		const excerpt = this.escapeHtml(link.dataset.pinnedExcerpt || "");
-		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="Page preview">
-			<p class="webtrotion-search-preview-kind">Pinned post</p>
+		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="${S.pagePreview}">
+			<p class="webtrotion-search-preview-kind">${S.pinnedPost}</p>
 			<h2 class="webtrotion-search-preview-title">${title}</h2>
 			${excerpt ? `<p class="webtrotion-search-preview-excerpt">${excerpt}</p>` : ""}
 		</aside>`;
@@ -989,22 +1026,22 @@ class WebtrotionSearchPreview extends HTMLElement {
 	private renderSubResult(data: PagefindResultData, subresult: PagefindSubResult) {
 		this.setAttribute("data-preview-active", "");
 		this.dataset.previewKind = "subresult";
-		const title = this.escapeHtml(subresult.title || data.meta?.title || "Untitled");
-		const parentTitle = this.escapeHtml(data.meta?.title || "Untitled");
+		const title = this.escapeHtml(subresult.title || data.meta?.title || S.untitled);
+		const parentTitle = this.escapeHtml(data.meta?.title || S.untitled);
 		const excerpt = subresult.excerpt || data.excerpt || "";
 		const selectedUrl = this.normalizeUrl(subresult.url);
 		const relatedSections = this.getDisplaySubResults(data, 4).filter(
 			(related) => this.normalizeUrl(related.url) !== selectedUrl,
 		);
 
-		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="Matching section preview">
-			<p class="webtrotion-search-preview-kind">Matching section</p>
+		this.innerHTML = `<aside class="webtrotion-search-preview-card" aria-label="${S.matchingSectionPreview}">
+			<p class="webtrotion-search-preview-kind">${S.matchingSection}</p>
 			<h2 class="webtrotion-search-preview-title">${title}</h2>
-			<p class="webtrotion-search-preview-context">In ${parentTitle}</p>
+			<p class="webtrotion-search-preview-context">${S.inLabel} ${parentTitle}</p>
 			${excerpt ? `<p class="webtrotion-search-preview-excerpt">${excerpt}</p>` : ""}
 			${
 				relatedSections.length
-					? `<p class="webtrotion-search-preview-section-label">Other matching sections</p><ul class="webtrotion-search-preview-sections webtrotion-search-preview-related-sections">${this.renderSectionRows(relatedSections)}</ul>`
+					? `<p class="webtrotion-search-preview-section-label">${S.otherMatchingSections}</p><ul class="webtrotion-search-preview-sections webtrotion-search-preview-related-sections">${this.renderSectionRows(relatedSections)}</ul>`
 					: ""
 			}
 		</aside>`;

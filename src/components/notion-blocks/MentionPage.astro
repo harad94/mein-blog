@@ -12,6 +12,7 @@ import {
 import { getIconTailwindFilterStyle } from "@/utils/style-helpers";
 import Icon from "@/components/ui/Icon.astro";
 import { isNotionHostedIconUrl } from "@/lib/notion/client";
+import { t } from "@/constants";
 
 export interface Props {
 	pageId: string;
@@ -107,7 +108,7 @@ if (!external && icon && iconUrl) {
 				)}
 				<span class="inline w-full">
 					{post.Title}
-					{external && <span class="sr-only">External link</span>}
+					{external && <span class="sr-only">{t("external-link-label", "Externer Link")}</span>}
 				</span>
 			</>
 		</a>
