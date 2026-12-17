@@ -12,7 +12,6 @@ import type {
 	Heading3,
 	Heading4,
 	RichText,
-	Column,
 	InterlinkedContentInPage,
 	Post,
 	Footnote,
@@ -174,59 +173,6 @@ export function getInterlinkedContentToPage(entryId: string) {
 	// Return the interlinked content for the given entryId, or null if not found
 	return interlinkedContentToPageCache ? interlinkedContentToPageCache[entryId] : null;
 }
-
-export const extractTargetBlocks = (blockTypes: string[], blocks: Block[]): Block[] => {
-	return blocks
-		.reduce((acc: Block[], block) => {
-			if (blockTypes.includes(block.Type)) {
-				acc.push(block);
-			}
-
-			if (block.ColumnList && block.ColumnList.Columns) {
-				acc = acc.concat(_extractTargetBlockFromColumns(blockTypes, block.ColumnList.Columns));
-			} else if (block.Tab && block.Tab.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Tab.Children));
-			} else if (block.BulletedListItem && block.BulletedListItem.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.BulletedListItem.Children));
-			} else if (block.NumberedListItem && block.NumberedListItem.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.NumberedListItem.Children));
-			} else if (block.ToDo && block.ToDo.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.ToDo.Children));
-			} else if (block.SyncedBlock && block.SyncedBlock.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.SyncedBlock.Children));
-			} else if (block.Toggle && block.Toggle.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Toggle.Children));
-			} else if (block.Paragraph && block.Paragraph.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Paragraph.Children));
-			} else if (block.Heading1 && block.Heading1.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading1.Children));
-			} else if (block.Heading2 && block.Heading2.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading2.Children));
-			} else if (block.Heading3 && block.Heading3.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading3.Children));
-			} else if (block.Heading4 && block.Heading4.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading4.Children));
-			} else if (block.Quote && block.Quote.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Quote.Children));
-			} else if (block.Callout && block.Callout.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Callout.Children));
-			}
-
-			return acc;
-		}, [])
-		.flat();
-};
-
-const _extractTargetBlockFromColumns = (blockTypes: string[], columns: Column[]): Block[] => {
-	return columns
-		.reduce((acc: Block[], column) => {
-			if (column.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, column.Children));
-			}
-			return acc;
-		}, [])
-		.flat();
-};
 
 const _filterRichTexts = (
 	postId: string,
