@@ -96,6 +96,49 @@ const numberOfRetry = 2;
 const minTimeout = 1000; // waits 1 second before the first retry
 const factor = 2; // doubles the wait time with each retry
 
+// Standard retry policy for Notion API calls: 4xx errors bail immediately,
+// 5xx/network errors are retried with exponential backoff.
+async function withNotionRetry<T>(fn: () => Promise<T>): Promise<T> {
+	return retry(
+		async (bail) => {
+			try {
+				return await fn();
+			} catch (error: unknown) {
+				if (error instanceof APIResponseError) {
+					if (error.status && error.status >= 400 && error.status < 500) {
+						bail(error);
+					}
+				}
+				throw error;
+			}
+		},
+		{
+			retries: numberOfRetry,
+			minTimeout: minTimeout,
+			factor: factor,
+		},
+	);
+}
+
+// Collects all pages of a paginated Notion list endpoint (replaces 4 identical while-loops)
+async function collectAllPaginated<TItem>(
+	fetchPage: (startCursor?: string) => Promise<{
+		results: TItem[];
+		has_more: boolean;
+		next_cursor: string | null;
+	}>,
+): Promise<TItem[]> {
+	const all: TItem[] = [];
+	let startCursor: string | undefined = undefined;
+	while (true) {
+		const res = await withNotionRetry(() => fetchPage(startCursor));
+		all.push(...res.results);
+		if (!res.has_more) break;
+		startCursor = res.next_cursor ?? undefined;
+	}
+	return all;
+}
+
 const inFlightDownloads = new Map<string, Promise<void>>();
 
 let allEntriesCache: Post[] | null = null;
@@ -293,26 +336,8 @@ async function getResolvedDataSourceId(): Promise<string> {
 
 	console.log(`DATA_SOURCE_ID not provided, fetching from database: ${DATABASE_ID}`);
 
-	const response = await retry(
-		async (bail) => {
-			try {
-				return (await client.databases.retrieve({
-					database_id: DATABASE_ID,
-				})) as any;
-			} catch (error: unknown) {
-				if (error instanceof APIResponseError) {
-					if (error.status && error.status >= 400 && error.status < 500) {
-						bail(error);
-					}
-				}
-				throw error;
-			}
-		},
-		{
-			retries: numberOfRetry,
-			minTimeout: minTimeout,
-			factor: factor,
-		},
+	const response = await withNotionRetry(
+		async () => (await client.databases.retrieve({ database_id: DATABASE_ID })) as any,
 	);
 
 	const dataSources = response.data_sources;
@@ -409,38 +434,12 @@ export async function getAllEntries(): Promise<Post[]> {
 	};
 
 	let results: responses.PageObject[] = [];
-	// eslint-disable-next-line no-constant-condition
-	while (true) {
-		const res = await retry(
-			async (bail) => {
-				try {
-					return (await client.dataSources.query(
-						params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
-					)) as responses.QueryDatabaseResponse;
-				} catch (error: unknown) {
-					if (error instanceof APIResponseError) {
-						if (error.status && error.status >= 400 && error.status < 500) {
-							bail(error);
-						}
-					}
-					throw error;
-				}
-			},
-			{
-				retries: numberOfRetry,
-				minTimeout: minTimeout,
-				factor: factor,
-			},
-		);
-
-		results = results.concat(res.results);
-
-		if (!res.has_more) {
-			break;
-		}
-
-		params["start_cursor"] = res.next_cursor as string;
-	}
+	results = await collectAllPaginated<responses.PageObject>(async (startCursor) => {
+		if (startCursor) params["start_cursor"] = startCursor;
+		return (await client.dataSources.query(
+			params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
+		)) as responses.QueryDatabaseResponse;
+	});
 
 	allEntriesCache = await Promise.all(
 		results
@@ -735,38 +734,12 @@ export async function getAllBlocksByBlockId(
 		block_id: blockId,
 	};
 
-	// eslint-disable-next-line no-constant-condition
-	while (true) {
-		const res = await retry(
-			async (bail) => {
-				try {
-					return (await client.blocks.children.list(
-						params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
-					)) as responses.RetrieveBlockChildrenResponse;
-				} catch (error: unknown) {
-					if (error instanceof APIResponseError) {
-						if (error.status && error.status >= 400 && error.status < 500) {
-							bail(error);
-						}
-					}
-					throw error;
-				}
-			},
-			{
-				retries: numberOfRetry,
-				minTimeout: minTimeout,
-				factor: factor,
-			},
-		);
-
-		results = results.concat(res.results);
-
-		if (!res.has_more) {
-			break;
-		}
-
-		params["start_cursor"] = res.next_cursor as string;
-	}
+	results = await collectAllPaginated<responses.BlockObject>(async (startCursor) => {
+		if (startCursor) params["start_cursor"] = startCursor;
+		return (await client.blocks.children.list(
+			params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
+		)) as responses.RetrieveBlockChildrenResponse;
+	});
 
 	const allBlocks = await Promise.all(
 		results.map((blockObject) => _buildBlock(blockObject, blockId)),
@@ -947,26 +920,11 @@ export async function getBlock(
 	};
 
 	try {
-		const res = await retry(
-			async (bail) => {
-				try {
-					return (await client.blocks.retrieve(
-						params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
-					)) as responses.RetrieveBlockResponse;
-				} catch (error: unknown) {
-					if (error instanceof APIResponseError) {
-						if (error.status && error.status >= 400 && error.status < 500) {
-							bail(error);
-						}
-					}
-					throw error;
-				}
-			},
-			{
-				retries: numberOfRetry,
-				minTimeout: minTimeout,
-				factor: factor,
-			},
+		const res = await withNotionRetry(
+			async () =>
+				(await client.blocks.retrieve(
+					params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
+				)) as responses.RetrieveBlockResponse,
 		);
 
 		const block = await _buildBlock(res, blockId);
@@ -1729,26 +1687,11 @@ export async function getDataSource(): Promise<Database> {
 		data_source_id: dataSourceId,
 	};
 
-	const res = await retry(
-		async (bail) => {
-			try {
-				return (await client.dataSources.retrieve(
-					params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
-				)) as responses.RetrieveDatabaseResponse;
-			} catch (error: unknown) {
-				if (error instanceof APIResponseError) {
-					if (error.status && error.status >= 400 && error.status < 500) {
-						bail(error);
-					}
-				}
-				throw error;
-			}
-		},
-		{
-			retries: numberOfRetry,
-			minTimeout: minTimeout,
-			factor: factor,
-		},
+	const res = await withNotionRetry(
+		async () =>
+			(await client.dataSources.retrieve(
+				params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
+			)) as responses.RetrieveDatabaseResponse,
 	);
 
 	const icon = await buildIconObject(res.icon, "database icon");
@@ -2184,38 +2127,12 @@ async function _getTableRows(blockId: string): Promise<TableRow[]> {
 		block_id: blockId,
 	};
 
-	// eslint-disable-next-line no-constant-condition
-	while (true) {
-		const res = await retry(
-			async (bail) => {
-				try {
-					return (await client.blocks.children.list(
-						params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
-					)) as responses.RetrieveBlockChildrenResponse;
-				} catch (error: unknown) {
-					if (error instanceof APIResponseError) {
-						if (error.status && error.status >= 400 && error.status < 500) {
-							bail(error);
-						}
-					}
-					throw error;
-				}
-			},
-			{
-				retries: numberOfRetry,
-				minTimeout: minTimeout,
-				factor: factor,
-			},
-		);
-
-		results = results.concat(res.results);
-
-		if (!res.has_more) {
-			break;
-		}
-
-		params["start_cursor"] = res.next_cursor as string;
-	}
+	results = await collectAllPaginated<responses.BlockObject>(async (startCursor) => {
+		if (startCursor) params["start_cursor"] = startCursor;
+		return (await client.blocks.children.list(
+			params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
+		)) as responses.RetrieveBlockChildrenResponse;
+	});
 
 	return Promise.all(
 		results.map(async (blockObject) => {
@@ -2252,38 +2169,12 @@ async function _getColumns(blockId: string): Promise<{ columns: Column[]; fileBl
 		block_id: blockId,
 	};
 
-	// eslint-disable-next-line no-constant-condition
-	while (true) {
-		const res = await retry(
-			async (bail) => {
-				try {
-					return (await client.blocks.children.list(
-						params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
-					)) as responses.RetrieveBlockChildrenResponse;
-				} catch (error: unknown) {
-					if (error instanceof APIResponseError) {
-						if (error.status && error.status >= 400 && error.status < 500) {
-							bail(error);
-						}
-					}
-					throw error;
-				}
-			},
-			{
-				retries: numberOfRetry,
-				minTimeout: minTimeout,
-				factor: factor,
-			},
-		);
-
-		results = results.concat(res.results);
-
-		if (!res.has_more) {
-			break;
-		}
-
-		params["start_cursor"] = res.next_cursor as string;
-	}
+	results = await collectAllPaginated<responses.BlockObject>(async (startCursor) => {
+		if (startCursor) params["start_cursor"] = startCursor;
+		return (await client.blocks.children.list(
+			params as any, // eslint-disable-line @typescript-eslint/no-explicit-any
+		)) as responses.RetrieveBlockChildrenResponse;
+	});
 
 	const allFileBlocks: Block[] = [];
 
