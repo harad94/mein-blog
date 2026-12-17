@@ -109,13 +109,13 @@ if (!post) {
 // Load cached HTML only if shouldUseCache is true
 let cachedHtml = "";
 if (postFound && !hasExternalDescriptor) {
-	cachedHtml = await loadCachedHtml(post.Slug, shouldUseCache);
+	cachedHtml = await loadCachedHtml(post.Slug, post.PageId, shouldUseCache);
 }
 
 // Load cached headings if available
 let cachedHeadings = null;
 if (postFound && !hasExternalDescriptor) {
-	cachedHeadings = await loadCachedHeadings(post.Slug, postLastUpdatedBeforeLastBuild);
+	cachedHeadings = await loadCachedHeadings(post.Slug, post.PageId, postLastUpdatedBeforeLastBuild);
 }
 
 let footnotesInPage = null;
@@ -159,7 +159,7 @@ if (postFound && isExternalHtml) {
 		headings = cachedHeadings;
 	} else {
 		headings = buildHeadings(blocks);
-		await saveCachedHeadings(post.Slug, headings);
+		await saveCachedHeadings(post.Slug, post.PageId, headings);
 	}
 
 	setCurrentHeadings(headings);

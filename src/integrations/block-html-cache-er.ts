@@ -41,10 +41,10 @@ const blocksHtmlCacher = (): AstroIntegration => {
 								: path.join(distDir, slug, "index.html");
 					}
 
-					const blocksCacheFilePath = path.join(tmpBlocksCacheDir, `${slug}.html`);
+					const blocksCacheFilePath = path.join(tmpBlocksCacheDir, `${slug}--${entry.PageId}.html`);
 					const staticInterlinkedContentCacheFilePath = path.join(
 						tmpInterlinkedContentCacheDir,
-						`${slug}-static.html`,
+						`${slug}--${entry.PageId}-static.html`,
 					);
 					const postLastUpdatedBeforeLastBuild = LAST_BUILD_TIME
 						? entry.LastUpdatedTimeStamp < LAST_BUILD_TIME

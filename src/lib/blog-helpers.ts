@@ -776,10 +776,13 @@ export const isEmbeddableURL = async (url: URL): Promise<boolean> => {
  * @param shouldUseCache - Whether to attempt to load cache
  * @returns The cached HTML string or empty string if not found
  */
-export async function loadCachedHtml(postSlug: string, shouldUseCache: boolean): Promise<string> {
+// Cache files are keyed by slug + PageId so two entries sharing a slug cannot collide.
+export const cacheFileKey = (slug: string, pageId: string): string => `${slug}--${pageId}`;
+
+export async function loadCachedHtml(postSlug: string, pageId: string, shouldUseCache: boolean): Promise<string> {
 	if (!shouldUseCache) return "";
 
-	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${postSlug}.html`);
+	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${cacheFileKey(postSlug, pageId)}.html`);
 	try {
 		return await fs.promises.readFile(cacheFilePath, "utf-8");
 	} catch (e) {
@@ -795,12 +798,13 @@ export async function loadCachedHtml(postSlug: string, shouldUseCache: boolean):
  */
 export async function loadCachedHeadings(
 	postSlug: string,
+	pageId: string,
 	postLastUpdatedBeforeLastBuild: boolean,
 ): Promise<any | null> {
 	if (!postLastUpdatedBeforeLastBuild) return null;
 
 	const headingsCacheDir = BUILD_FOLDER_PATHS["headingsCache"];
-	const headingsCacheFile = path.join(headingsCacheDir, `${postSlug}.json`);
+	const headingsCacheFile = path.join(headingsCacheDir, `${cacheFileKey(postSlug, pageId)}.json`);
 
 	try {
 		const headingsData = await fs.promises.readFile(headingsCacheFile, "utf-8");
@@ -815,9 +819,9 @@ export async function loadCachedHeadings(
  * @param postSlug - The slug of the post
  * @param headings - The headings to save
  */
-export async function saveCachedHeadings(postSlug: string, headings: any): Promise<void> {
+export async function saveCachedHeadings(postSlug: string, pageId: string, headings: any): Promise<void> {
 	const headingsCacheDir = BUILD_FOLDER_PATHS["headingsCache"];
-	const headingsCacheFile = path.join(headingsCacheDir, `${postSlug}.json`);
+	const headingsCacheFile = path.join(headingsCacheDir, `${cacheFileKey(postSlug, pageId)}.json`);
 
 	try {
 		await fs.promises.writeFile(headingsCacheFile, superjson.stringify(headings), "utf-8");

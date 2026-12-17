@@ -13,6 +13,7 @@ import {
 import NotionBlocks from "@/components/NotionBlocks.astro";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
 import { BUILD_FOLDER_PATHS, COVER_AS_HERO_BACKGROUND_ENABLED, t } from "@/constants";
+import { cacheFileKey } from "@/lib/blog-helpers";
 import Icon from "@/components/ui/Icon.astro";
 import { buildHeadings, slugify } from "@/utils";
 import fs from "fs/promises";
@@ -40,7 +41,7 @@ if (!external) {
 // --- Headings Cache Handling ---
 let headings = null;
 const headingsCacheDir = BUILD_FOLDER_PATHS["headingsCache"];
-const headingsCacheFile = path.join(headingsCacheDir, `${post_full_preview.Slug}.json`);
+const headingsCacheFile = path.join(headingsCacheDir, `${cacheFileKey(post_full_preview.Slug, post_full_preview.PageId)}.json`);
 
 if (!external) {
 	let cachedHeadings = null;
@@ -74,7 +75,7 @@ let cachedHtml = "";
 if (!external && shouldUseCache) {
 	const htmlCacheFile = path.join(
 		BUILD_FOLDER_PATHS["blocksHtmlCache"],
-		`${post_full_preview.Slug}.html`,
+		`${cacheFileKey(post_full_preview.Slug, post_full_preview.PageId)}.html`,
 	);
 	try {
 		cachedHtml = await fs.readFile(htmlCacheFile, "utf-8");
