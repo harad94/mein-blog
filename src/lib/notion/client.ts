@@ -134,7 +134,11 @@ async function collectAllPaginated<TItem>(
 		const res = await withNotionRetry(() => fetchPage(startCursor));
 		all.push(...res.results);
 		if (!res.has_more) break;
-		startCursor = res.next_cursor ?? undefined;
+		if (!res.next_cursor) {
+			// Fail fast instead of refetching the same page forever
+			throw new Error("Notion pagination: has_more=true but next_cursor is missing");
+		}
+		startCursor = res.next_cursor;
 	}
 	return all;
 }
