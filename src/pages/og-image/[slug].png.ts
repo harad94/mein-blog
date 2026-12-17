@@ -24,6 +24,7 @@ import {
 	MENU_PAGES_COLLECTION,
 	BUILD_FOLDER_PATHS,
 	AUTHORS_CONFIG,
+	t,
 } from "@/constants";
 import fs from "node:fs";
 import sharp from "sharp";
@@ -557,7 +558,7 @@ export async function GET(context: APIContext) {
 	} else if (type === "collectionsindex") {
 		title = "All collections that hold my posts";
 	} else if (type === "authorsindex") {
-		title = "All Authors";
+		title = t("all-authors", "Alle Autor:innen");
 		author = "";
 	} else {
 		title = "All posts in one place";

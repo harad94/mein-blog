@@ -12,7 +12,6 @@ import type {
 	Heading3,
 	Heading4,
 	RichText,
-	Column,
 	InterlinkedContentInPage,
 	Post,
 	Footnote,
@@ -174,59 +173,6 @@ export function getInterlinkedContentToPage(entryId: string) {
 	// Return the interlinked content for the given entryId, or null if not found
 	return interlinkedContentToPageCache ? interlinkedContentToPageCache[entryId] : null;
 }
-
-export const extractTargetBlocks = (blockTypes: string[], blocks: Block[]): Block[] => {
-	return blocks
-		.reduce((acc: Block[], block) => {
-			if (blockTypes.includes(block.Type)) {
-				acc.push(block);
-			}
-
-			if (block.ColumnList && block.ColumnList.Columns) {
-				acc = acc.concat(_extractTargetBlockFromColumns(blockTypes, block.ColumnList.Columns));
-			} else if (block.Tab && block.Tab.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Tab.Children));
-			} else if (block.BulletedListItem && block.BulletedListItem.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.BulletedListItem.Children));
-			} else if (block.NumberedListItem && block.NumberedListItem.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.NumberedListItem.Children));
-			} else if (block.ToDo && block.ToDo.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.ToDo.Children));
-			} else if (block.SyncedBlock && block.SyncedBlock.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.SyncedBlock.Children));
-			} else if (block.Toggle && block.Toggle.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Toggle.Children));
-			} else if (block.Paragraph && block.Paragraph.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Paragraph.Children));
-			} else if (block.Heading1 && block.Heading1.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading1.Children));
-			} else if (block.Heading2 && block.Heading2.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading2.Children));
-			} else if (block.Heading3 && block.Heading3.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading3.Children));
-			} else if (block.Heading4 && block.Heading4.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Heading4.Children));
-			} else if (block.Quote && block.Quote.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Quote.Children));
-			} else if (block.Callout && block.Callout.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, block.Callout.Children));
-			}
-
-			return acc;
-		}, [])
-		.flat();
-};
-
-const _extractTargetBlockFromColumns = (blockTypes: string[], columns: Column[]): Block[] => {
-	return columns
-		.reduce((acc: Block[], column) => {
-			if (column.Children) {
-				acc = acc.concat(extractTargetBlocks(blockTypes, column.Children));
-			}
-			return acc;
-		}, [])
-		.flat();
-};
 
 const _filterRichTexts = (
 	postId: string,
@@ -830,10 +776,13 @@ export const isEmbeddableURL = async (url: URL): Promise<boolean> => {
  * @param shouldUseCache - Whether to attempt to load cache
  * @returns The cached HTML string or empty string if not found
  */
-export async function loadCachedHtml(postSlug: string, shouldUseCache: boolean): Promise<string> {
+// Cache files are keyed by slug + PageId so two entries sharing a slug cannot collide.
+export const cacheFileKey = (slug: string, pageId: string): string => `${slug}--${pageId}`;
+
+export async function loadCachedHtml(postSlug: string, pageId: string, shouldUseCache: boolean): Promise<string> {
 	if (!shouldUseCache) return "";
 
-	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${postSlug}.html`);
+	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${cacheFileKey(postSlug, pageId)}.html`);
 	try {
 		return await fs.promises.readFile(cacheFilePath, "utf-8");
 	} catch (e) {
@@ -849,12 +798,13 @@ export async function loadCachedHtml(postSlug: string, shouldUseCache: boolean):
  */
 export async function loadCachedHeadings(
 	postSlug: string,
+	pageId: string,
 	postLastUpdatedBeforeLastBuild: boolean,
 ): Promise<any | null> {
 	if (!postLastUpdatedBeforeLastBuild) return null;
 
 	const headingsCacheDir = BUILD_FOLDER_PATHS["headingsCache"];
-	const headingsCacheFile = path.join(headingsCacheDir, `${postSlug}.json`);
+	const headingsCacheFile = path.join(headingsCacheDir, `${cacheFileKey(postSlug, pageId)}.json`);
 
 	try {
 		const headingsData = await fs.promises.readFile(headingsCacheFile, "utf-8");
@@ -869,9 +819,9 @@ export async function loadCachedHeadings(
  * @param postSlug - The slug of the post
  * @param headings - The headings to save
  */
-export async function saveCachedHeadings(postSlug: string, headings: any): Promise<void> {
+export async function saveCachedHeadings(postSlug: string, pageId: string, headings: any): Promise<void> {
 	const headingsCacheDir = BUILD_FOLDER_PATHS["headingsCache"];
-	const headingsCacheFile = path.join(headingsCacheDir, `${postSlug}.json`);
+	const headingsCacheFile = path.join(headingsCacheDir, `${cacheFileKey(postSlug, pageId)}.json`);
 
 	try {
 		await fs.promises.writeFile(headingsCacheFile, superjson.stringify(headings), "utf-8");

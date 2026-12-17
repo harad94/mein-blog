@@ -84,6 +84,49 @@
 		"rss-last-updated": "Zuletzt aktualisiert",
 		"rss-author": "Autor:in",
 		"rss-subscribe-hint": "damit du über neue Beiträge auf dem Laufenden bleibst!",
+		"theme-toggle": "Design wechseln",
+		"theme-system": "System-Design verwenden",
+		"theme-light": "Helles Design einstellen",
+		"theme-dark": "Dunkles Design einstellen",
+		"toggle-open-close": "Auf-/Zuklappen",
+		"external-link-label": "Externer Link",
+		"open-lightbox": "In Lightbox öffnen",
+		"click-to-expand": "Zum Vergrößern klicken",
+		"tab-block": "Tab-Block",
+		"search-open": "Suche öffnen",
+		"search-label": "Suche",
+		"search-loading": "Suche wird geladen",
+		"search-filters": "Suchfilter",
+		"search-results": "Suchergebnisse",
+		"search-nav-pages": "Seiten der Website",
+		"search-shortcuts": "Tastaturkürzel",
+		"search-unavailable-dev": "Suche in der Entwicklungsumgebung nicht verfügbar",
+		"sr-preview": "Vorschau",
+		"sr-matches": "Treffer",
+		"sr-open": "Öffnen",
+		"sr-search": "Suchen",
+		"sr-clear": "Leeren",
+		"sr-close": "Schließen",
+		// Client-side search strings (injected into search-runtime.ts via JSON script tag)
+		"sr-navigate": "Navigation",
+		"sr-pinned": "Angepinnt",
+		"sr-filter-pages": "Seiten",
+		"sr-filter-collections": "Ressorts",
+		"sr-filter-tags": "Tags",
+		"sr-untitled": "Ohne Titel",
+		"sr-matching-sections": "Passende Abschnitte",
+		"sr-section": "Abschnitt",
+		"sr-select-result": "Wähle ein Ergebnis oder einen passenden Abschnitt für die Vorschau",
+		"sr-no-preview": "Keine Vorschau verfügbar",
+		"sr-start-typing": "Tippe, um eine Ergebnis-Vorschau zu sehen",
+		"sr-search-preview": "Suchvorschau",
+		"sr-page-result": "Seiten-Ergebnis",
+		"sr-pinned-post": "Angepinnter Beitrag",
+		"sr-page-preview": "Seiten-Vorschau",
+		"sr-matching-section-preview": "Abschnitts-Vorschau",
+		"sr-matching-section": "Passender Abschnitt",
+		"sr-in": "In",
+		"sr-other-sections": "Weitere passende Abschnitte",
 	},
 
 	// === Collections & Post Listings ===
@@ -163,6 +206,13 @@
 		// When enabled, displays a low-opacity tinted banner behind the title/date/tags area
 		// using the Cover image (only when a Cover image exists).
 		"cover-as-hero-background": true,
+		// Base font size (mobile / from the sm breakpoint up)
+		"base-font-size-mobile": "14px",
+		"base-font-size-sm": "16px",
+		// Gallery grid layout (Tailwind classes, e.g. change column counts per breakpoint)
+		"gallery-grid-class": "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
+		// TOC popover box sizing (Tailwind classes: max-height + width, incl. sm variant)
+		"toc-box-sizing": "max-h-[55vh] w-76 sm:max-h-[68vh]",
 	},
 
 	// === Social Media Links ===

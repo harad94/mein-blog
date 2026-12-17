@@ -53,7 +53,7 @@ const rendering =
 let cachedStaticInterlinkedContentHtml = null;
 const staticCachePath = path.join(
 	BUILD_FOLDER_PATHS["interlinkedContentHtmlCache"],
-	`${post.Slug}-static.html`,
+	`${post.Slug}--${post.PageId}-static.html`,
 );
 
 if (shouldUseCache) {

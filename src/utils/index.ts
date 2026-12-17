@@ -24,20 +24,20 @@ export {
 	LINKED_CONTENT_SYMBOLS,
 } from "@/utils/numbering";
 
-export async function getCollections() {
+async function getCollectionOptions() {
 	const { propertiesRaw } = await getDataSource();
 
-	return propertiesRaw
-		.Collection!.select!.options.map(({ name }) => name)
-		.filter((name) => name !== MENU_PAGES_COLLECTION);
+	return propertiesRaw.Collection!.select!.options.filter(
+		({ name }) => name !== MENU_PAGES_COLLECTION
+	);
+}
+
+export async function getCollections() {
+	return (await getCollectionOptions()).map(({ name }) => name);
 }
 
 export async function getCollectionsWDesc() {
-	const { propertiesRaw } = await getDataSource();
-
-	return propertiesRaw
-		.Collection!.select!.options.filter(({ name }) => name !== MENU_PAGES_COLLECTION)
-		.map(({ name, description }) => ({ name, description }));
+	return (await getCollectionOptions()).map(({ name, description }) => ({ name, description }));
 }
 
 export type MenuIcon = { emoji?: string; image?: string };

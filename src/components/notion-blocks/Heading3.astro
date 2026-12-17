@@ -4,6 +4,7 @@ import { buildHeadingId } from "@/lib/blog-helpers.ts";
 import RichText from "@/components/notion-blocks/RichText.astro";
 import NotionBlocks from "@/components/NotionBlocks.astro";
 import Icon from "@/components/ui/Icon.astro";
+import { t } from "@/constants";
 export interface Props {
 	block: interfaces.Block;
 	renderChildren?: boolean; // Make this optional
@@ -24,7 +25,7 @@ const id = buildHeadingId(heading);
 					<Icon
 						name={"toggle-triangle"}
 						class="rotate-svg mt-[2px]"
-						aria-label="Toggle open/close"
+						aria-label={t("toggle-open-close", "Auf-/Zuklappen")}
 						stroke="currentColor"
 						stroke-linecap="round"
 						stroke-linejoin="round"

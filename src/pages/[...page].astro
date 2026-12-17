@@ -3,6 +3,7 @@ import PageLayout from "@/layouts/Base.astro";
 import { getAllPages, getAllPosts, getPostContentByPostId } from "@/lib/notion/client";
 import {
 	getNavLink,
+	cacheFileKey,
 	getInterlinkedContentInPage,
 	resetCurrentHeadings,
 	resetFirstImage,
@@ -107,7 +108,7 @@ if (!page) {
 let cachedHtml = "";
 // If the page was updated before the last build, try to read the cached HTML.
 if (pageFound && shouldUseCache) {
-	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${page.Slug}.html`);
+	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${cacheFileKey(page.Slug, page.PageId)}.html`);
 	try {
 		cachedHtml = await fs.readFile(cacheFilePath, "utf-8");
 	} catch (e) {
@@ -118,7 +119,7 @@ if (pageFound && shouldUseCache) {
 // --- Headings Cache ---
 let cachedHeadings = null;
 const headingsCacheDir = BUILD_FOLDER_PATHS["headingsCache"];
-const headingsCacheFile = path.join(headingsCacheDir, `${page.Slug}.json`);
+const headingsCacheFile = path.join(headingsCacheDir, `${cacheFileKey(page.Slug, page.PageId)}.json`);
 
 if (pageFound && pageLastUpdatedBeforeLastBuild) {
 	try {

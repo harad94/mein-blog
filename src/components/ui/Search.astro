@@ -34,7 +34,7 @@ try {
 >
 	{
 		import.meta.env.DEV ? (
-			<button type="button" disabled class="search-btn" aria-label="Search unavailable in dev">
+			<button type="button" disabled class="search-btn" aria-label={t("search-unavailable-dev", "Suche in der Entwicklungsumgebung nicht verfügbar")}>
 				<span aria-hidden="true">⌕</span>
 			</button>
 		) : (
@@ -47,10 +47,10 @@ try {
 					highlight-param="highlight"
 					faceted
 				/>
-				<button type="button" disabled class="search-btn" aria-label="Open search">
+				<button type="button" disabled class="search-btn" aria-label={t("search-open", "Suche öffnen")}>
 					<Icon class="h-7 w-7" name="search" />
 				</button>
-				<dialog class="search-loading-modal" aria-label="Search" aria-busy="true">
+				<dialog class="search-loading-modal" aria-label={t("search-label", "Suche")} aria-busy="true">
 					<div class="search-loading-header">
 						<div class="search-loading-input" aria-hidden="true">
 							<Icon class="search-loading-input-icon" name="search" />
@@ -58,7 +58,7 @@ try {
 						</div>
 					</div>
 					<div class="search-loading-body">
-						<span class="search-loading-spinner" role="status" aria-label="Loading search" />
+						<span class="search-loading-spinner" role="status" aria-label={t("search-loading", "Suche wird geladen")} />
 					</div>
 				</dialog>
 				<pagefind-modal id="webtrotion-search-modal" instance="webtrotion-search">
@@ -71,29 +71,29 @@ try {
 					</pagefind-modal-header>
 					<pagefind-modal-body>
 						<div class="webtrotion-search-shell">
-							<div class="webtrotion-search-filters" aria-label="Search filters">
+							<div class="webtrotion-search-filters" aria-label={t("search-filters", "Suchfilter")}>
 								<span class="webtrotion-search-filters-icon" aria-hidden="true">
 									<Icon name="filter-variant" aria-hidden="true" focusable="false" />
 								</span>
 								<pagefind-filter-dropdown
 									instance="webtrotion-search"
 									filter="collections"
-									label="Collections"
+									label={t("sr-filter-collections", "Ressorts")}
 									sort="count-desc"
 									hide-clear
 								/>
 								<pagefind-filter-dropdown
 									instance="webtrotion-search"
 									filter="tags"
-									label="Tags"
+									label={t("sr-filter-tags", "Tags")}
 									sort="count-desc"
 									hide-clear
 								/>
 							</div>
 							<div class="webtrotion-search-content">
-								<section class="webtrotion-search-results-pane" aria-label="Search results">
+								<section class="webtrotion-search-results-pane" aria-label={t("search-results", "Suchergebnisse")}>
 									<webtrotion-search-navigation
-										aria-label="Navigate site pages"
+										aria-label={t("search-nav-pages", "Seiten der Website")}
 										data-goto-index-url={gotoIndexUrl}
 										data-pinned-title={pinnedPost?.Title}
 										data-pinned-url={pinnedPost ? resolvePostHref(pinnedPost) : undefined}
@@ -131,7 +131,7 @@ try {
 										aria-controls="webtrotion-search-preview-panel"
 										tabindex="-1"
 									>
-										<span class="webtrotion-search-preview-handle-label">Preview</span>
+										<span class="webtrotion-search-preview-handle-label">{t("sr-preview", "Vorschau")}</span>
 										<Icon
 											class="webtrotion-search-preview-handle-chevron"
 											name="chevron-down"
@@ -148,33 +148,33 @@ try {
 						</div>
 					</pagefind-modal-body>
 					<pagefind-modal-footer>
-						<div class="webtrotion-search-navigation-hints" aria-label="Keyboard shortcuts">
+						<div class="webtrotion-search-navigation-hints" aria-label={t("search-shortcuts", "Tastaturkürzel")}>
 							<span>
 								<>
 									<kbd class="webtrotion-search-arrow-key">▲</kbd>
 									<kbd class="webtrotion-search-arrow-key">▼</kbd>
 								</>{" "}
-								Navigate
+								{t("sr-navigate", "Navigation")}
 							</span>
 							<span>
-								<kbd class="webtrotion-search-arrow-key">▶</kbd> Matches
+								<kbd class="webtrotion-search-arrow-key">▶</kbd> {t("sr-matches", "Treffer")}
 							</span>
 							<span>
-								<kbd class="webtrotion-search-symbol-key">⏎</kbd> Open
+								<kbd class="webtrotion-search-symbol-key">⏎</kbd> {t("sr-open", "Öffnen")}
 							</span>
 							<span>
 								<kbd class="webtrotion-search-platform-modifier">⌘</kbd>
-								<kbd class="webtrotion-search-symbol-key">/</kbd> Search
+								<kbd class="webtrotion-search-symbol-key">/</kbd> {t("sr-search", "Suchen")}
 							</span>
 							<span>
 								<>
 									<kbd class="webtrotion-search-platform-modifier">⌘</kbd>
 									<kbd class="webtrotion-search-symbol-key">⌫</kbd>
 								</>{" "}
-								Clear
+								{t("sr-clear", "Leeren")}
 							</span>
 							<span>
-								<kbd class="webtrotion-search-symbol-key">Esc</kbd> Close
+								<kbd class="webtrotion-search-symbol-key">Esc</kbd> {t("sr-close", "Schließen")}
 							</span>
 						</div>
 					</pagefind-modal-footer>
@@ -183,6 +183,33 @@ try {
 		)
 	}
 </site-search>
+
+<script
+	type="application/json"
+	id="search-ui-strings"
+	is:inline
+	set:html={JSON.stringify({
+		navigate: t("sr-navigate", "Navigation"),
+		pinned: t("sr-pinned", "Angepinnt"),
+		filterPages: t("sr-filter-pages", "Seiten"),
+		filterCollections: t("sr-filter-collections", "Ressorts"),
+		filterTags: t("sr-filter-tags", "Tags"),
+		untitled: t("sr-untitled", "Ohne Titel"),
+		matchingSections: t("sr-matching-sections", "Passende Abschnitte"),
+		section: t("sr-section", "Abschnitt"),
+		selectResult: t("sr-select-result", "Wähle ein Ergebnis oder einen passenden Abschnitt für die Vorschau"),
+		noPreview: t("sr-no-preview", "Keine Vorschau verfügbar"),
+		startTyping: t("sr-start-typing", "Tippe, um eine Ergebnis-Vorschau zu sehen"),
+		searchPreview: t("sr-search-preview", "Suchvorschau"),
+		pageResult: t("sr-page-result", "Seiten-Ergebnis"),
+		pinnedPost: t("sr-pinned-post", "Angepinnter Beitrag"),
+		pagePreview: t("sr-page-preview", "Seiten-Vorschau"),
+		matchingSectionPreview: t("sr-matching-section-preview", "Abschnitts-Vorschau"),
+		matchingSection: t("sr-matching-section", "Passender Abschnitt"),
+		inLabel: t("sr-in", "In"),
+		otherMatchingSections: t("sr-other-sections", "Weitere passende Abschnitte"),
+	})}
+/>
 
 <script>
 	class SiteSearch extends HTMLElement {

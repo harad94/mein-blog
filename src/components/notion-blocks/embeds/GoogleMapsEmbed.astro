@@ -1,6 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
-import { ENABLE_LIGHTBOX } from "@/constants";
+import { ENABLE_LIGHTBOX, t } from "@/constants";
 export interface Props {
 	url: URL;
 	caption: string | undefined;
@@ -16,7 +16,7 @@ const { url } = Astro.props;
 			<a
 				href={url.toString()}
 				class="embedglightbox media-expand-icon top-4 right-4"
-				aria-label="Click to expand"
+				aria-label={t("click-to-expand", "Zum Vergrößern klicken")}
 			>
 				<Icon name={"expand"} class="inline h-6 w-6" aria-hidden="true" />
 			</a>
