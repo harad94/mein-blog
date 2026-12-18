@@ -15,7 +15,7 @@ interface Props {
 	withDesc?: boolean;
 }
 
-const { post, as: Tag = "div", withDesc = false } = Astro.props as Props;
+const { post, as: Tag = "div" } = Astro.props as Props;
 const postLink = resolvePostHref(post);
 const external = isExternalPost(post);
 ---
@@ -42,7 +42,6 @@ const external = isExternalPost(post);
 		{post.Title}
 	</a>
 </Tag>
-{withDesc && post.Excerpt && <q class="line-clamp-3 block italic">{post.Excerpt}</q>}
 {post.Authors !== undefined && <AuthorByline authors={post.Authors} compact={true} />}
 {
 	post.Tags && post.Tags.length > 0 && (

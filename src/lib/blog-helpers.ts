@@ -1056,3 +1056,56 @@ export async function resolveDiagramHref(href: string): Promise<string> {
 	if (!block) return `${resolvePostHref(post)}#${link.blockId}`;
 	return (await getInterlinkedContentLink("", post.PageId, block))[0] || href;
 }
+
+// Wortzahl über alle RichText-Felder eines Block-Baums (Grundlage für die Leseschätzung)
+export function countWordsInBlocks(blocks: Block[]): number {
+	let words = 0;
+	const walk = (node: unknown): void => {
+		if (Array.isArray(node)) {
+			node.forEach(walk);
+			return;
+		}
+		if (node && typeof node === "object") {
+			for (const [key, value] of Object.entries(node)) {
+				if ((key === "RichText" || key === "RichTexts") && Array.isArray(value)) {
+					for (const rt of value) {
+						if (rt && typeof rt === "object" && "plain_text" in rt && typeof (rt as { plain_text: unknown }).plain_text === "string") {
+							words += ((rt as { plain_text: string }).plain_text.trim().split(/\s+/).filter(Boolean).length);
+						}
+					}
+				} else {
+					walk(value);
+				}
+			}
+		}
+	};
+	blocks.forEach(walk);
+	return words;
+}
+
+// Leseschätzung bei ~200 Wörtern pro Minute
+export function estimateReadingTimeMinutes(blocks: Block[]): number {
+	const words = countWordsInBlocks(blocks);
+	if (words === 0) return 0;
+	return Math.max(1, Math.round(words / 200));
+}
+
+// Nachbar-Beiträge im selben Ressort: Serien nach Rank, sonst nach Datum (ältester zuerst)
+export function getAdjacentPosts(post: Post, allPosts: Post[]): { prev: Post | null; next: Post | null } {
+	const inSeries = post.Rank !== null && post.Rank !== undefined;
+	const siblings = allPosts.filter(
+		(p) =>
+			p.Collection === post.Collection &&
+			(p.Rank !== null && p.Rank !== undefined) === inSeries,
+	);
+	if (inSeries) {
+		siblings.sort((a, b) => (a.Rank ?? 0) - (b.Rank ?? 0));
+	} else {
+		siblings.sort((a, b) => new Date(a.Date).getTime() - new Date(b.Date).getTime());
+	}
+	const index = siblings.findIndex((p) => p.PageId === post.PageId);
+	return {
+		prev: index > 0 ? (siblings[index - 1] ?? null) : null,
+		next: index >= 0 && index < siblings.length - 1 ? (siblings[index + 1] ?? null) : null,
+	};
+}

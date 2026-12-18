@@ -1,11 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import * as interfaces from "@/lib/interfaces.ts";
-import { getNotionColorToTailwindColor, getIconTailwindFilterStyle } from "@/utils/style-helpers";
+import { getIconTailwindFilterStyle } from "@/utils/style-helpers";
 import { getNotionImage, getImageComponentFormat } from "@/lib/blog-helpers.ts";
 import { isNotionHostedIconUrl } from "@/lib/notion/client";
 import RichText from "@/components/notion-blocks/RichText.astro";
 import NotionBlocks from "@/components/NotionBlocks.astro";
+import { t } from "@/constants";
 
 export interface Props {
 	block: interfaces.Block;
@@ -19,6 +20,33 @@ const icon = callout.Icon;
 const iconUrl = icon && "Url" in icon ? icon.Url! : null;
 const iconEmoji = icon && "Emoji" in icon ? icon.Emoji! : null;
 const hasRichTexts = callout.RichTexts.length > 0;
+
+// Highlight-Varianten nach Notion-Farbe
+const calloutColor = callout.Color ?? "default";
+const variant =
+	calloutColor === "red" || calloutColor === "pink"
+		? "warning"
+		: calloutColor === "yellow" || calloutColor === "orange" || calloutColor === "brown"
+			? "tip"
+			: calloutColor === "blue" || calloutColor === "purple"
+				? "info"
+				: calloutColor === "green"
+					? "good"
+					: "neutral";
+const variantClasses: Record<string, string> = {
+	warning: "border-red-500/50 bg-red-500/5",
+	tip: "border-yellow-500/60 bg-yellow-500/10",
+	info: "border-link/50 bg-link/5",
+	good: "border-green-500/50 bg-green-500/5",
+	neutral: "border-textColor/20 bg-textColor/5",
+};
+const variantLabel: Record<string, string> = {
+	warning: t("callout-warning", "Achtung"),
+	tip: t("callout-tip", "Tipp"),
+	info: t("callout-info", "Info"),
+	good: t("callout-good", "Gut zu wissen"),
+	neutral: "",
+};
 
 let externalIconPath = null;
 let downloadedIcon = null;
@@ -41,19 +69,12 @@ if (icon && iconUrl) {
 ---
 
 <div
-	class={`
-    callout
-    ${
-			callout.Color === "default"
-				? getNotionColorToTailwindColor(callout.Color + "-background")
-				: getNotionColorToTailwindColor(callout.Color)
-		}
-  `}
+	class={`notion-callout my-6 flex gap-3 rounded-r-xl border-l-4 p-4 ${variantClasses[variant]}`}
 	id={setId ? block.Id : undefined}
 >
 	{
 		icon && (
-			<div class="callout-icon">
+			<div class="callout-icon mt-0.5 shrink-0 text-xl">
 				{icon.Type === "emoji" ? (
 					iconEmoji
 				) : icon.Type === "external" ||
@@ -80,7 +101,10 @@ if (icon && iconUrl) {
 			</div>
 		)
 	}
-	<div class={`callout-content ${!hasRichTexts ? "simple" : ""}`}>
+	<div class={`callout-content min-w-0 flex-1 ${!hasRichTexts ? "simple" : ""}`}>
+		{variantLabel && (
+			<p class="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{variantLabel}</p>
+		)}
 		{
 			hasRichTexts &&
 				callout.RichTexts.map((richText: interfaces.RichText) => (

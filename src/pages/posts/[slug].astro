@@ -10,6 +10,8 @@ import {
 	loadCachedHtml,
 	loadCachedHeadings,
 	saveCachedHeadings,
+	estimateReadingTimeMinutes,
+	getAdjacentPosts,
 } from "@/lib/blog-helpers";
 import { getAllPosts, getPostContentByPostId } from "@/lib/notion/client";
 import type { Block, Post } from "@/lib/interfaces";
@@ -164,12 +166,20 @@ if (postFound && isExternalHtml) {
 
 	setCurrentHeadings(headings);
 }
+// Lesezeit und Nachbar-Beiträge für das Layout
+const readingTimeMinutes = postFound && blocks && blocks.length > 0 ? estimateReadingTimeMinutes(blocks) : 0;
+const { prev: prevPost, next: nextPost } = postFound
+	? getAdjacentPosts(post, await getAllPosts())
+	: { prev: null, next: null };
 ---
 
 {
 	postFound && resetFirstImage() && setTrackCurrentPageId(post.PageId) && (
 		<PostLayout
 			post={post}
+			readingTimeMinutes={readingTimeMinutes}
+			prevPost={prevPost}
+			nextPost={nextPost}
 			headings={headings}
 			shouldUseCache={shouldUseCache}
 			footnotesInPage={footnotesInPage}

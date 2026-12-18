@@ -27,7 +27,6 @@ const {
 	shouldUseCache,
 	postLastUpdatedBeforeLastBuild,
 	as: Tag = "div",
-	withDesc = false,
 } = Astro.props;
 const external = isExternalPost(post_full_preview);
 
@@ -168,11 +167,6 @@ if (showHeroBackground && post_full_preview.Cover?.Url) {
 		</a>
 	</Tag>
 
-	{
-		withDesc && post_full_preview.Excerpt && (
-			<q class="line-clamp-3 block italic">{post_full_preview.Excerpt}</q>
-		)
-	}
 
 	{
 		post_full_preview.Tags && post_full_preview.Tags.length > 0 && (

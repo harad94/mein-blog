@@ -13,6 +13,7 @@ import InterlinkedContentSection from "@/components/auto-added-sections/interlin
 import Icon from "@/components/ui/Icon.astro";
 import CopyMarkdownButton from "@/components/auto-added-sections/CopyMarkdownButton.astro";
 import { getMachineDateISOString } from "@/utils/date";
+import { resolvePostHref } from "@/lib/blog-helpers";
 import PagefindIconMetadata from "@/components/ui/PagefindIconMetadata.astro";
 
 interface Props {
@@ -23,6 +24,9 @@ interface Props {
 	footnotesInPage?: any[] | null;
 	showCopyMarkdownButton?: boolean;
 	hasMarkdownAlternate?: boolean;
+	readingTimeMinutes?: number;
+	prevPost?: Post | null;
+	nextPost?: Post | null;
 }
 
 const {
@@ -33,6 +37,9 @@ const {
 	footnotesInPage,
 	showCopyMarkdownButton = false,
 	hasMarkdownAlternate,
+	readingTimeMinutes = 0,
+	prevPost = null,
+	nextPost = null,
 } = Astro.props;
 
 // Add Interlinked Content heading to TOC if interlinked content exist
@@ -69,6 +76,8 @@ const getMetaAuthor = (): string | undefined => {
 	return undefined;
 };
 const metaAuthor = getMetaAuthor();
+const postUrl = new URL(resolvePostHref(post), Astro.site).toString();
+const mailtoHref = `mailto:?subject=${encodeURIComponent(post.Title)}&body=${encodeURIComponent(postUrl)}`;
       const jsonLd = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -96,7 +105,7 @@ const metaAuthor = getMetaAuthor();
 		<article class="break-words" data-pagefind-body>
 			<PagefindIconMetadata post={post} />
 			<div id="blog-hero">
-				<BlogHero post={post} />
+				<BlogHero post={post} readingTimeMinutes={readingTimeMinutes} />
 			</div>
 			{post.Excerpt && (
 				<aside
@@ -111,6 +120,54 @@ const metaAuthor = getMetaAuthor();
 			)}
 			<div class="mt-8">
 				<slot />
+				{/* Teilen */}
+				<div class="mt-8 flex flex-wrap items-center gap-3 border-t border-textColor/10 pt-4 text-sm">
+					<span class="font-semibold">{t("share", "Teilen")}:</span>
+					<a href={mailtoHref} class="rounded-lg border border-textColor/15 px-3 py-1 transition-colors hover:border-accent/50 hover:text-accent" aria-label={t("share-email", "Per E-Mail teilen")}>
+						{t("share-email-short", "E-Mail")}
+					</a>
+					<button
+						type="button"
+						id="copy-post-link"
+						data-url={postUrl}
+						data-copied={t("share-copied", "Kopiert!")}
+						data-label={t("share-copy", "Link kopieren")}
+						class="rounded-lg border border-textColor/15 px-3 py-1 transition-colors hover:border-accent/50 hover:text-accent"
+					>
+						{t("share-copy", "Link kopieren")}
+					</button>
+				</div>
+				<script is:inline>
+					document.getElementById("copy-post-link")?.addEventListener("click", async (event) => {
+						const btn = event.currentTarget;
+						try {
+							await navigator.clipboard.writeText(btn.dataset.url || window.location.href);
+							btn.textContent = btn.dataset.copied;
+						} catch {
+							btn.textContent = btn.dataset.url || window.location.href;
+						}
+						setTimeout(() => { btn.textContent = btn.dataset.label; }, 2000);
+					});
+				</script>
+				{/* Vor/Zurück-Navigation */}
+				{(prevPost || nextPost) && (
+					<nav class="mt-6 grid gap-3 sm:grid-cols-2" aria-label={t("post-navigation", "Beitragsnavigation")}>
+						{prevPost ? (
+							<a href={resolvePostHref(prevPost)} data-astro-prefetch class="group rounded-xl border border-textColor/15 p-4 transition-colors hover:border-accent/50">
+								<span class="block text-xs uppercase tracking-wide opacity-60">← {t("nav-previous", "Vorheriger Beitrag")}</span>
+								<span class="mt-1 block font-semibold group-hover:text-accent">{prevPost.Title}</span>
+							</a>
+						) : (
+							<span class="hidden sm:block" />
+						)}
+						{nextPost && (
+							<a href={resolvePostHref(nextPost)} data-astro-prefetch class="group rounded-xl border border-textColor/15 p-4 text-right transition-colors hover:border-accent/50">
+								<span class="block text-xs uppercase tracking-wide opacity-60">{t("nav-next", "Nächster Beitrag")} →</span>
+								<span class="mt-1 block font-semibold group-hover:text-accent">{nextPost.Title}</span>
+							</a>
+						)}
+					</nav>
+				)}
 				{/* Post body content */}
 				<hr class="divider" />
 				{
