@@ -20,6 +20,7 @@ import {
 	BIBLIOGRAPHY_STYLE,
 	CITATIONS,
 	MENU_PAGES_COLLECTION,
+	t,
 } from "../constants";
 import { getAllPosts, getAllPages } from "../lib/notion/client";
 import type { Post, Citation, Footnote, InterlinkedContentInPage } from "../lib/interfaces";
@@ -282,7 +283,7 @@ function renderCitationsMarkdown(citations: Citation[]): string {
 		return `- ${base}${urlSuffix}`;
 	});
 
-	return `## Bibliography\n\n${entries.join("\n")}`;
+	return `## ${t("bibliography-heading", "Bibliography")}\n\n${entries.join("\n")}`;
 }
 
 function normalizeFootnoteReferences(markdown: string): string {
@@ -328,19 +329,19 @@ async function buildNavigationContextMarkdown({
 	];
 
 	if (usefulNextLinks.length > 0) {
-		lines.push("", "### Useful Next Links", ...usefulNextLinks.map(renderMarkdownLinkItem));
+		lines.push("", `### ${t("md-useful-next-links", "Useful Next Links")}`, ...usefulNextLinks.map(renderMarkdownLinkItem));
 	}
 
 	if (pagesThatMentionThisPage.length > 0 || otherPagesMentionedOnThisPage.length > 0) {
-		lines.push("", "### Related Content");
+		lines.push("", `### ${t("md-related-content", "Related Content")}`);
 
 		if (pagesThatMentionThisPage.length > 0) {
-			lines.push("", "#### Pages That Mention This Page");
+			lines.push("", `#### ${t("links-to-page-heading", "Pages That Mention This Page")}`);
 			lines.push(...pagesThatMentionThisPage.map(renderMarkdownLinkItem));
 		}
 
 		if (otherPagesMentionedOnThisPage.length > 0) {
-			lines.push("", "#### Other Pages Mentioned On This Page");
+			lines.push("", `#### ${t("site-links-in-page-heading", "Other Pages Mentioned On This Page")}`);
 			lines.push(...otherPagesMentionedOnThisPage.map(renderMarkdownLinkItem));
 		}
 	}

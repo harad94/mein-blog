@@ -3,6 +3,7 @@ import * as interfaces from "@/lib/interfaces.ts";
 import { getCurrentHeadings } from "@/lib/blog-helpers.ts";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
 import type { TocItem } from "@/utils";
+import { t } from "@/constants";
 
 export interface Props {
 	block: interfaces.Block;
@@ -41,7 +42,7 @@ const tableOfContents = block.TableOfContents!;
 									),
 							},
 						]}
-						aria-label={`Jump to section: ${heading.text}`}
+						aria-label={`${t("toc-jump-to-section-label", "Jump to section")}: ${heading.text}`}
 					>
 						{heading.text}
 					</a>

@@ -2,7 +2,7 @@
 import Icon from "@/components/ui/Icon.astro";
 import type { Block } from "@/lib/interfaces";
 import NotionBlocks from "@/components/NotionBlocks.astro";
-import { SITEWIDE_FOOTNOTES_PAGE_SLUG } from "@/constants";
+import { SITEWIDE_FOOTNOTES_PAGE_SLUG, t } from "@/constants";
 interface Props {
 	block: Block;
 	linkedTo: string;
@@ -16,7 +16,7 @@ const {
 	linkedTo,
 	popoverSpanText,
 	popoverTitle = "",
-	linkText = "Read more",
+	linkText = t("popover-read-more", "Read more"),
 	isInterlinkedBack = false,
 } = Astro.props;
 let id = "id" + Math.random().toString(16).slice(2) + "---" + block.Id;
@@ -34,7 +34,7 @@ if (linkedTo && (linkedTo.includes(footnotePattern + "/") || linkedTo.endsWith(f
 				data-popover-target={`popover-description-${id}`}
 				data-popover-placement="bottom-end"
 				class={`cursor-pointer`}
-				aria-label="Show information for the linked content"
+				aria-label={t("popover-show-info-label", "Show information for the linked content")}
 			>
 				{popoverSpanText ? popoverSpanText : <slot />}
 			</span>
@@ -48,7 +48,7 @@ if (linkedTo && (linkedTo.includes(footnotePattern + "/") || linkedTo.endsWith(f
 				data-popover-placement="bottom-end"
 				class={`cursor-pointer ${isInterlinkedBack ? "font-mono text-sm" : ""}`}
 				data-href={linkedTo}
-				aria-label="Show information for the linked content"
+				aria-label={t("popover-show-info-label", "Show information for the linked content")}
 			>
 				{popoverSpanText ? popoverSpanText : <slot />}
 			</span>

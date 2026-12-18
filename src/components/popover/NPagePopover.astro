@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import { t } from "@/constants";
 
 interface Props {
 	excerpt?: string;
@@ -15,7 +16,7 @@ const {
 	popoverSpanText,
 	popoverTitle,
 	postId,
-	linkText = "Read more",
+	linkText = t("popover-read-more", "Read more"),
 } = Astro.props;
 let id = "id" + Math.random().toString(16).slice(2) + "---" + postId;
 ---
@@ -27,7 +28,7 @@ let id = "id" + Math.random().toString(16).slice(2) + "---" + postId;
 		class="cursor-pointer"
 		data-href={linkedTo}
 		id={`popover-click-${id}`}
-		aria-label="Show information for the linked content"
+		aria-label={t("popover-show-info-label", "Show information for the linked content")}
 	>
 		{popoverSpanText ? popoverSpanText : <slot />}
 	</span>

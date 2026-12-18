@@ -17,7 +17,7 @@ import {
 	convert as color,
 	utils as cssValues,
 } from "@asamuzakjp/css-color";
-import { LAST_BUILD_TIME, BASE_PATH, BUILD_FOLDER_PATHS, THEME } from "../constants";
+import { LAST_BUILD_TIME, BASE_PATH, BUILD_FOLDER_PATHS, THEME, t } from "../constants";
 import { restoreDiagramSources } from "../lib/diagrams/content";
 
 const rssContentEnhancer = (): AstroIntegration => {
@@ -655,8 +655,8 @@ function cleanupInterlinkedContentDom(node: any) {
 					(child: any) =>
 						child.type === "tag" &&
 						child.name === "span" &&
-						(DomUtils.textContent(child).trim() === "Pages That Mention This Page" ||
-							DomUtils.textContent(child).trim() === "Other Pages Mentioned On This Page"),
+						(DomUtils.textContent(child).trim() === t("links-to-page-heading", "Pages That Mention This Page") ||
+							DomUtils.textContent(child).trim() === t("site-links-in-page-heading", "Other Pages Mentioned On This Page")),
 					elem.children,
 					true,
 				),
@@ -755,7 +755,7 @@ function removeFootnoteBackLinks(node: any) {
 			(elem) => {
 				if (elem.type === "tag" && elem.name === "h2") {
 					const text = DomUtils.textContent(elem).trim();
-					return text === "Footnotes";
+					return text === t("footnotes-heading", "Footnotes");
 				}
 				return false;
 			},

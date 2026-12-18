@@ -1,7 +1,7 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
 import type { RichText, Block, Citation } from "@/lib/interfaces";
-import { BIBLIOGRAPHY_STYLE, CITATIONS, BIBTEX_CITATIONS_ENABLED } from "@/constants";
+import { BIBLIOGRAPHY_STYLE, CITATIONS, BIBTEX_CITATIONS_ENABLED, t } from "@/constants";
 import { adjustedFootnotesConfig } from "@/lib/notion/client";
 
 export interface Props {
@@ -128,7 +128,7 @@ const shouldShowInMargin = (() => {
 									data-origin-block={blockID}
 									class="notion-popover-link"
 								>
-									{"Jump to bibliography"}
+									{t("popover-jump-to-bibliography", "Jump to bibliography")}
 									<Icon
 										class="text-accent group-hover:text-accent-2 ms-1.5 h-3 w-3 rtl:rotate-180"
 										name={"jump"}

@@ -6,6 +6,7 @@ import metascraperImage from "metascraper-image";
 import metascraperTitle from "metascraper-title";
 import NBlocksPopover from "@/components/popover/NBlocksPopover.astro";
 import { buildURLToHTMLMap, getInterlinkedContentLink } from "@/lib/blog-helpers";
+import { t } from "@/constants";
 import Icon from "@/components/ui/Icon.astro";
 import { getSymbolForLinkedContent } from "@/utils";
 
@@ -113,14 +114,14 @@ if (groupedInterlinkedContent && Object.keys(groupedInterlinkedContent).length >
 						<Icon
 							name={"toggle-triangle"}
 							class="rotate-svg"
-							aria-label="Toggle open/close"
+							aria-label={t("toggle-open-close-label", "Toggle open/close")}
 							stroke="currentColor"
 							stroke-linecap="round"
 							stroke-linejoin="round"
 							stroke-width="2"
 						/>
 					</span>
-					<span class="font-semibold">External Links On This Page</span>
+					<span class="font-semibold">{t("external-links-heading", "External Links On This Page")}</span>
 				</summary>
 				<div class="pl-2">
 					{Object.entries(groupedInterlinkedContent).map(([hrefLink, blocks]) => {
@@ -147,7 +148,7 @@ if (groupedInterlinkedContent && Object.keys(groupedInterlinkedContent).length >
 												linkedTo={linkedTo}
 												popoverSpanText={`[${getSymbolForLinkedContent(index)}]`}
 												isInterlinkedBack={true}
-												linkText="Jump to"
+												linkText={t("popover-jump-to", "Jump to")}
 											/>
 										);
 									})}
