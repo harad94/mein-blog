@@ -1,6 +1,7 @@
-const dateOptions = {
+// Zentrale Datumsformatierung (deutsche Locale) – site.config.ts übernimmt diese Werte
+export const dateOptions = {
 	date: {
-		locale: "en",
+		locale: "de-DE",
 		options: {
 			day: "numeric",
 			month: "short",
@@ -115,7 +116,7 @@ export function getFormattedDate(
 
 export function getFormattedDateWithTime(date: string | number | Date) {
 	if (isDateOnlyString(date)) {
-		return new Intl.DateTimeFormat("en-US", {
+		return new Intl.DateTimeFormat(dateOptions.date.locale, {
 			year: "numeric",
 			month: "short",
 			day: "numeric",
@@ -138,10 +139,10 @@ export function getFormattedDateWithTime(date: string | number | Date) {
 		year: "numeric",
 		month: "short",
 		day: "numeric",
-		...(showTime && { hour: "2-digit", minute: "2-digit", hour12: true }),
+		...(showTime && { hour: "2-digit", minute: "2-digit", hour12: false }),
 	};
 
-	const formattedDate = ObjDate.toLocaleString("en-US", options);
+	const formattedDate = ObjDate.toLocaleString(dateOptions.date.locale, options);
 	return formattedDate;
 }
 

@@ -1069,8 +1069,11 @@ export function countWordsInBlocks(blocks: Block[]): number {
 			for (const [key, value] of Object.entries(node)) {
 				if ((key === "RichText" || key === "RichTexts") && Array.isArray(value)) {
 					for (const rt of value) {
-						if (rt && typeof rt === "object" && "plain_text" in rt && typeof (rt as { plain_text: unknown }).plain_text === "string") {
-							words += ((rt as { plain_text: string }).plain_text.trim().split(/\s+/).filter(Boolean).length);
+						if (!rt || typeof rt !== "object") continue;
+						// Interfaces nutzen PlainText, Notion-Rohdaten plain_text – beides zählen
+						const text = (rt as { PlainText?: unknown; plain_text?: unknown }).PlainText ?? (rt as { plain_text?: unknown }).plain_text;
+						if (typeof text === "string") {
+							words += text.trim().split(/\s+/).filter(Boolean).length;
 						}
 					}
 				} else {

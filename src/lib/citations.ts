@@ -178,7 +178,7 @@ export async function fetchBibTeXFile(url: string): Promise<string> {
 
 function renderBibliography(data: any, template: "apa" | "simplified-ieee"): string {
 	return new Cite([data])
-		.format("bibliography", { format: "html", template, lang: "en-US" })
+		.format("bibliography", { format: "html", template, lang: "de-DE" })
 		.replace(/<div[^>]*>|<\/div>/g, "")
 		.trim();
 }

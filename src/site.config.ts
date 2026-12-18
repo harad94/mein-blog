@@ -2,6 +2,8 @@ import { getDataSource } from "@/lib/notion/client";
 import type { FileObject } from "@/lib/interfaces";
 import type { SiteConfig } from "@/types";
 import { AUTHOR, WEBMENTION_LINK, HOME_PAGE_SLUG, CUSTOM_DOMAIN } from "@/constants";
+// Zentrale Datumsformatierung aus utils/date (Single Source of Truth, keine Zirkularimports)
+import { dateOptions } from "@/utils/date";
 
 const tl = "",
 	ds = "";
@@ -18,15 +20,8 @@ export const siteInfo: SiteConfig = {
 	homePageSlug: HOME_PAGE_SLUG,
 	// Meta property, found in src/components/BaseHead.astro L:42
 	ogLocale: "de_DE",
-	// Date.prototype.toLocaleDateString() parameters, found in src/utils/date.ts.
-	date: {
-		locale: "de-DE",
-		options: {
-			day: "numeric",
-			month: "short",
-			year: "numeric",
-		},
-	},
+	// Date.prototype.toLocaleDateString() parameters, defined in src/utils/date.ts.
+	date: dateOptions.date,
 	webmentions: {
 		link: WEBMENTION_LINK,
 		// link: "https://webmention.io/astro-cactus.chriswilliams.dev/webmention",

@@ -65,7 +65,7 @@ const getAuthorLinkInfo = (author: AuthorProperty) => {
 {
 	shouldRender && (
 		<div class:list={["flex flex-wrap items-center gap-1", className]}>
-			<span class={compact ? "text-xs" : "text-sm"}>By</span>
+			<span class={compact ? "text-xs" : "text-sm"}>{t("byline-by", "Von")}</span>
 			{effectiveAuthors.map((author, index) => {
 				const linkInfo = getAuthorLinkInfo(author);
 
@@ -75,7 +75,7 @@ const getAuthorLinkInfo = (author: AuthorProperty) => {
 							<a
 								href={linkInfo.externalUrl}
 								class="author-icon-link"
-								title={`Visit ${author.name}'s website`}
+								title={`${t("visit-website", "Website besuchen")}: ${author.name}`}
 								aria-label={`Visit ${author.name}'s website`}
 								target="_blank"
 								rel="noopener noreferrer"
