@@ -127,6 +127,9 @@
 		"sr-matching-section": "Passender Abschnitt",
 		"sr-in": "In",
 		"sr-other-sections": "Weitere passende Abschnitte",
+		"key-takeaway": "Kernaussage",
+		"last-updated": "Zuletzt aktualisiert",
+		"no-further-posts": "Weitere Beiträge folgen in Kürze.",
 	},
 
 	// === Collections & Post Listings ===

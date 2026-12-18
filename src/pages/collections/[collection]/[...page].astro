@@ -37,15 +37,18 @@ export const getStaticPaths = (async ({ paginate }) => {
 	const allTagsWithCounts = await getAllTagsWithCounts();
 
 	return collections!.flatMap((collection) => {
-		let collectionPosts = posts.filter((post) => post.Collection === collection.name);
-		// Sort: pinned first, then by Rank (ascending, unset = last), then newest first
-		collectionPosts.sort((a, b) => {
-			if (a.Pinned !== b.Pinned) return a.Pinned ? -1 : 1;
-			const rankA = a.Rank ?? Number.POSITIVE_INFINITY;
-			const rankB = b.Rank ?? Number.POSITIVE_INFINITY;
-			if (rankA !== rankB) return rankA - rankB;
-			return new Date(b.Date).getTime() - new Date(a.Date).getTime();
-		});
+		const collectionPosts = posts.filter((post) => post.Collection === collection.name);
+		// Serien-Beiträge (mit Rank) erscheinen nur in der TOC-Box, nicht in der Liste darunter
+		const seriesPosts = collectionPosts
+			.filter((post) => post.Rank !== null && post.Rank !== undefined)
+			.sort((a, b) => (a.Rank ?? 0) - (b.Rank ?? 0));
+		// Liste darunter: nur Nicht-Serien-Beiträge – gepinnt zuerst, dann neueste zuerst
+		const listingPosts = collectionPosts
+			.filter((post) => post.Rank === null || post.Rank === undefined)
+			.sort((a, b) => {
+				if (a.Pinned !== b.Pinned) return a.Pinned ? -1 : 1;
+				return new Date(b.Date).getTime() - new Date(a.Date).getTime();
+			});
 		const uniqueTags = getUniqueTags(collectionPosts);
 
 		const uniqueTagsWithCounts = uniqueTags.map((tag) => {
@@ -56,13 +59,43 @@ export const getStaticPaths = (async ({ paginate }) => {
 			};
 		});
 
-		return paginate(collectionPosts, {
-			params: { collection: slugify(collection.name) },
-			props: {
-				collection: collection.name,
-				description: collection.description,
-				uniqueTags: uniqueTagsWithCounts,
-			},
+		const collectionSlug = slugify(collection.name);
+		const props = {
+			collection: collection.name,
+			description: collection.description,
+			uniqueTags: uniqueTagsWithCounts,
+			seriesPosts,
+		};
+
+		// paginate() liefert bei leerem Array keine Seite – dann manuelle Seite ohne Listing
+		if (listingPosts.length === 0) {
+			const emptyPage: Page<Post> = {
+				data: [],
+				start: 0,
+				end: 0,
+				size: NUMBER_OF_POSTS_PER_PAGE,
+				total: 0,
+				currentPage: 1,
+				lastPage: 1,
+				url: {
+					current: getNavLink(`/collections/${collectionSlug}/`),
+					prev: undefined,
+					next: undefined,
+					first: undefined,
+					last: undefined,
+				},
+			};
+			return [
+				{
+					params: { collection: collectionSlug, page: undefined },
+					props: { ...props, page: emptyPage },
+				},
+			];
+		}
+
+		return paginate(listingPosts, {
+			params: { collection: collectionSlug },
+			props,
 			pageSize: NUMBER_OF_POSTS_PER_PAGE,
 		});
 	});
@@ -73,14 +106,10 @@ interface Props {
 	collection: string;
 	description: string;
 	uniqueTags: (SelectProperty & { count: number })[];
+	seriesPosts: Post[];
 }
 
-const { page, collection, description, uniqueTags } = Astro.props as Props;
-
-// Serien-TOC: alle Beiträge dieser Collection mit Rank (z. B. Teil I–VIII), nach Rank sortiert
-const seriesPosts = page.data
-	.filter((post) => post.Rank !== null && post.Rank !== undefined)
-	.sort((a, b) => (a.Rank ?? 0) - (b.Rank ?? 0));
+const { page, collection, description, uniqueTags, seriesPosts } = Astro.props as Props;
 
 // Compute caching info for each post in page.data
 const allPosts = await getAllPosts();
@@ -166,7 +195,9 @@ const paginationProps = {
 		<div class="listing-grid">
 			<section aria-label={t("post-list-label", "Liste der Blogbeiträge")} class="col-span-3 print:col-span-full">
 				{
-					FULL_PREVIEW_COLLECTIONS.includes(collection) ? (
+					page.data.length === 0 ? (
+						<p class="py-4 text-sm opacity-70">{t("no-further-posts", "Weitere Beiträge folgen in Kürze.")}</p>
+					) : FULL_PREVIEW_COLLECTIONS.includes(collection) ? (
 						/* Full preview (stream) mode for full-preview collections */
 						<ul class="space-y-4 text-start">
 							{resetFirstImage() &&
