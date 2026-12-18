@@ -32,3 +32,10 @@ Stehender Kontext für Vibe — gilt für jede Sitzung in diesem Repo, nicht jed
 - Template: `public/images/cover-template.svg`; Symbole: `scripts/covers/symbols.json` (neue Symbole erlaubt, müssen ins Raster passen: mittig ca. x 250–540, y 130–330, nicht über die Bodenleiste y>375 und nicht in den gelben Kreis oben rechts).
 - **Symbolwahl orientiert sich am Inhalt des Beitrags** (z. B. Waage beim Vergleich, Allokationsbalken bei Portfolio-Gewichtungen, Münze bei Geld/ETF). **Design-Verbesserungen sind ausdrücklich erwünscht** — solange die Bildsprache (Bauhaus / ital. Futurismus) klar erkennbar bleibt.
 - Bestehende Cover nicht anfassen (nur auf ausdrückliche Anweisung von Hannes).
+
+## Interne Verlinkung eigener Beiträge (verbindlich ab 18.12.2026)
+
+- **Regel für jeden neuen Beitrag vor Freigabe und Push:** Prüfen, ob im Fließtext andere eigene Beiträge inhaltlich passen (Serienteile, thematisch verwandte Beiträge). Diese Stellen als **Notion-Erwähnung** verlinken: im Text `@` + Seitentitel wählen (keine manuell eingefügte URL). Optional **unterstreichen** (Notion-Formatierung), damit der Link im Text sichtbar ist.
+- **Technik (kein Code-Eingriff nötig):** Seiten-Erwähnungen rendert das Theme automatisch als internen Hyperlink auf den Beitrag (inkl. Popover-Vorschau), Unterstreichung wird mitgerendert (`MentionPage.astro`, `Underline.astro`).
+- **Maß halten:** nur Stellen verlinken, an denen der Verweis dem Leser wirklich weiterhilft (ca. 2–5 pro Beitrag), keine Link-Häufung. Die konkreten Stellen schlägt Vibe vor, Hannes gibt frei (Regel 11: Inhaltliches entscheidet Hannes).
+- **Bestehende Beiträge** werden nur auf ausdrückliche Anweisung von Hannes nachverlinkt.
