@@ -1058,6 +1058,18 @@ export async function resolveDiagramHref(href: string): Promise<string> {
 }
 
 // Wortzahl über alle RichText-Felder eines Block-Baums (Grundlage für die Leseschätzung)
+// Eingeklappte Anhänge (Toggle mit Überschrift „Anhang …“) werden nicht mitgezählt –
+// die Lesezeit soll nur den Haupttext abbilden, nie den weggeklappten Anhang.
+function isCollapsedAppendix(block: Block): boolean {
+	if (block.Type !== "toggle" || !block.Toggle) return false;
+	const heading = (block.Toggle.RichTexts ?? [])
+		.map((rt) => rt.PlainText ?? "")
+		.join("")
+		.trim()
+		.toLowerCase();
+	return heading.startsWith("anhang");
+}
+
 export function countWordsInBlocks(blocks: Block[]): number {
 	let words = 0;
 	const walk = (node: unknown): void => {
@@ -1082,7 +1094,7 @@ export function countWordsInBlocks(blocks: Block[]): number {
 			}
 		}
 	};
-	blocks.forEach(walk);
+	blocks.filter((b) => !isCollapsedAppendix(b)).forEach(walk);
 	return words;
 }
 
