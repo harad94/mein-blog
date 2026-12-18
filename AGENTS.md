@@ -35,7 +35,8 @@ Stehender Kontext für Vibe — gilt für jede Sitzung in diesem Repo, nicht jed
 
 ## Interne Verlinkung eigener Beiträge (verbindlich ab 18.12.2026)
 
-- **Regel für jeden neuen Beitrag vor Freigabe und Push:** Prüfen, ob im Fließtext andere eigene Beiträge inhaltlich passen (Serienteile, thematisch verwandte Beiträge). Diese Stellen als **Notion-Erwähnung** verlinken: im Text `@` + Seitentitel wählen (keine manuell eingefügte URL). Optional **unterstreichen** (Notion-Formatierung), damit der Link im Text sichtbar ist.
-- **Technik (kein Code-Eingriff nötig):** Seiten-Erwähnungen rendert das Theme automatisch als internen Hyperlink auf den Beitrag (inkl. Popover-Vorschau), Unterstreichung wird mitgerendert (`MentionPage.astro`, `Underline.astro`).
+- **Regel für jeden neuen Beitrag vor Freigabe und Push:** Prüfen, ob im Fließtext andere eigene Beiträge inhaltlich passen (Serienteile, thematisch verwandte Beiträge). Diese Stellen als **unterstrichenen Link auf die öffentliche Beitrags-URL** verlinken, Notion-Syntax: `[<u>Linktext</u>](https://der-kultivierte-mann.de/posts/<slug>/)`. Den Linktext so wählen, dass der Satz unverändert weiterliest (Wortlaut von Hannes nicht ändern).
+- **Wichtig (Erfahrung 18.12.2026): Keine Notion-Erwähnungen (`@`-Mention) für Fließtext-Links verwenden.** Notion erzwingt bei Erwähnungen den vollen Seitentitel als Linktext („Teil III: Das Weltportfolio“), das zerreißt den Satzfluss. Erwähnungen nur verwenden, wo der volle Titel grammatikalisch passt (z. B. Listen, Serien-Navigation).
+- **Technik (kein Code-Eingriff nötig):** Der Link wird mit `annotation-underline` gerendert und vom Theme als `site-page-link` erkannt. Slugs stehen in der Notion-Property `Specific Slug`.
 - **Maß halten:** nur Stellen verlinken, an denen der Verweis dem Leser wirklich weiterhilft (ca. 2–5 pro Beitrag), keine Link-Häufung. Die konkreten Stellen schlägt Vibe vor, Hannes gibt frei (Regel 11: Inhaltliches entscheidet Hannes).
 - **Bestehende Beiträge** werden nur auf ausdrückliche Anweisung von Hannes nachverlinkt.
