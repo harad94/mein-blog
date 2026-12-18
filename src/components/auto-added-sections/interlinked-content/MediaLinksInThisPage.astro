@@ -53,7 +53,7 @@ if (groupedInterlinkedContent) {
 				{Object.entries(groupedInterlinkedContent).map(([dmltype, blockdmls]) => (
 					<div class="ml-2">
 						<div class="inline-block">
-							<span class="italic">{dmltype}</span> {" at "}
+							<span class="italic">{dmltype}</span> {` ${t("interlinked-at", "at")} `}
 							{blockdmls.map((blockdml, index) => {
 								const linkedTo = blockIdLinks[blockdml.block.Id];
 								if (!linkedTo) return null;

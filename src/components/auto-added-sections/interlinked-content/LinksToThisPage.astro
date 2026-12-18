@@ -52,7 +52,7 @@ if (groupedInterlinkedContent) {
 								<a href={entryLink[0]} class="site-page-link text-link">
 									{entryLink[1].Title}
 								</a>
-								{" at "}
+								{` ${t("interlinked-at", "at")} `}
 
 								{blocks.map((block, index) => {
 									const linkedTo = blockIdLinks[block.Id];

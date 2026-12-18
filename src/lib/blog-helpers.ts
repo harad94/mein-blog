@@ -1061,9 +1061,13 @@ export async function resolveDiagramHref(href: string): Promise<string> {
 // Eingeklappte Anhänge (Toggle mit Überschrift „Anhang …“) werden nicht mitgezählt –
 // die Lesezeit soll nur den Haupttext abbilden, nie den weggeklappten Anhang.
 function isCollapsedAppendix(block: Block): boolean {
-	if (block.Type !== "toggle" || !block.Toggle) return false;
-	const heading = (block.Toggle.RichTexts ?? [])
-		.map((rt) => rt.PlainText ?? "")
+	const b = block as unknown as Record<string, any>;
+	// Anhang kann als Toggle-Block oder als umklappbare Überschrift (heading_1–4) vorliegen
+	const content = b.Toggle ?? b.Heading1 ?? b.Heading2 ?? b.Heading3 ?? b.Heading4;
+	if (!content) return false;
+	if (b.Type !== "toggle" && content.IsToggleable !== true) return false;
+	const heading = (content.RichTexts ?? [])
+		.map((rt: any) => rt?.PlainText ?? rt?.plain_text ?? "")
 		.join("")
 		.trim()
 		.toLowerCase();

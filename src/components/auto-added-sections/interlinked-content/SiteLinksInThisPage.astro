@@ -83,7 +83,7 @@ entryIdsToDel.forEach((entryId) => {
 									postId={entryId}
 									excerpt={entryLink[1].Excerpt}
 								/>
-								{" at "}
+								{` ${t("interlinked-at", "at")} `}
 								{blocks.map((block, index) => {
 									const linkedTo = blockIdLinks[block.Id];
 									if (!linkedTo) return null;

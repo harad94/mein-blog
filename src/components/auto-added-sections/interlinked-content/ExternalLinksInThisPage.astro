@@ -136,7 +136,7 @@ if (groupedInterlinkedContent && Object.keys(groupedInterlinkedContent).length >
 											? `${metadata.title.slice(0, 35)}…`
 											: metadata.title}
 									</a>
-									{" at "}
+									{` ${t("interlinked-at", "at")} `}
 
 									{blocks.map((block, index) => {
 										const linkedTo = blockIdLinks[block.Id];
