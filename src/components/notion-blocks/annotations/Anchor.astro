@@ -3,6 +3,7 @@ import { getAnchorLinkAndBlock } from "@/lib/blog-helpers.ts";
 import type { RichText } from "@/lib/interfaces.ts";
 import NPagePopover from "@/components/popover/NPagePopover.astro";
 import NBlocksPopover from "@/components/popover/NBlocksPopover.astro";
+import { CUSTOM_DOMAIN } from "@/constants";
 
 export interface Props {
 	richText: RichText;
@@ -13,6 +14,17 @@ const { richText } = Astro.props;
 const { hreflink, blocklinked, conditionmatch, post, isBlockLinkedHeading } =
 	await getAnchorLinkAndBlock(richText);
 const shouldWrapWithAnchor = hreflink && !richText.Mention;
+
+// Eigene Domain-Links (interne Verlinkung) öffnen im selben Tab, externe im neuen
+let isOwnDomainLink = false;
+if (hreflink) {
+	try {
+		const host = new URL(hreflink, `https://${CUSTOM_DOMAIN}`).hostname;
+		isOwnDomainLink = host === CUSTOM_DOMAIN || host === `www.${CUSTOM_DOMAIN}`;
+	} catch {
+		isOwnDomainLink = false;
+	}
+}
 ---
 
 {
@@ -68,8 +80,8 @@ const shouldWrapWithAnchor = hreflink && !richText.Mention;
 				<a
 					href={hreflink}
 					class="site-page-link text-link decoration-solid"
-					target="_blank"
-					rel="noopener noreferrer"
+					target={isOwnDomainLink ? undefined : "_blank"}
+					rel={isOwnDomainLink ? undefined : "noopener noreferrer"}
 				>
 					<slot />
 				</a>
