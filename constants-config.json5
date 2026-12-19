@@ -286,7 +286,7 @@
 		umami: {
 			"use-umami": true,
 			// TODO: Website-ID aus dem Umami-Dashboard eintragen (https://app.umami.is → Website → Settings → ID, UUID-Format).
-			"data-website-id": "",
+			"data-website-id": "eb715f43-9bf5-4079-b410-eff95a75aa6b",
 			// Set to true if you are hosting your own Umami instance.
 			"self-hosted": false,
 			// The URL to your self-hosted Umami script (e.g., "https://my-umami.com/script.js").
@@ -522,4 +522,5 @@
 		"/collections/der-mann-und-die-zukunft": "/collections/",
 	},
 }
+
 
