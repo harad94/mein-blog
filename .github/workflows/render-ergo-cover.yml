@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: cover-ergo-dkv
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -23,10 +27,10 @@ jobs:
           node-version: '26'
           cache: npm
       - name: Abhängigkeiten installieren
-        run: npm ci
+        run: npm ci --no-audit --no-fund
       - name: Cover erzeugen
         run: |
-          node scripts/make-cover.mjs elf-tage-offline-bei-ergo-und-der-dkv gabelung "KI & CYBER" 2>&1 | tee /tmp/cover-ergo.log
+          node scripts/make-cover.mjs elf-tage-offline-bei-ergo-und-der-dkv gabelung "KI &#38; CYBER" 2>&1 | tee /tmp/cover-ergo.log
           if [ ! -s public/images/covers/elf-tage-offline-bei-ergo-und-der-dkv.png ]; then
             echo "::error::$(paste -sd ' ' /tmp/cover-ergo.log)"
             exit 1
