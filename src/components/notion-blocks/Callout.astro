@@ -24,16 +24,19 @@ const hasRichTexts = callout.RichTexts.length > 0;
 // Highlight-Varianten nach Notion-Farbe
 const calloutColor = callout.Color ?? "default";
 const variant =
-	calloutColor === "red" || calloutColor === "pink"
-		? "warning"
-		: calloutColor === "yellow" || calloutColor === "orange" || calloutColor === "brown"
-			? "tip"
-			: calloutColor === "blue" || calloutColor === "purple"
-				? "info"
-				: calloutColor === "green"
-					? "good"
-					: "neutral";
+	calloutColor === "pink_bg"
+		? "pink"
+		: calloutColor === "red" || calloutColor === "pink"
+			? "warning"
+			: calloutColor === "yellow" || calloutColor === "orange" || calloutColor === "brown"
+				? "tip"
+				: calloutColor === "blue" || calloutColor === "purple"
+					? "info"
+					: calloutColor === "green"
+						? "good"
+						: "neutral";
 const variantClasses: Record<string, string> = {
+	pink: "border-pink-500/50 bg-pink-500/5",
 	warning: "border-red-500/50 bg-red-500/5",
 	tip: "border-yellow-500/60 bg-yellow-500/10",
 	info: "border-link/50 bg-link/5",
@@ -41,6 +44,7 @@ const variantClasses: Record<string, string> = {
 	neutral: "border-textColor/20 bg-textColor/5",
 };
 const variantLabel: Record<string, string> = {
+	pink: "",
 	warning: t("callout-warning", "Achtung"),
 	tip: t("callout-tip", "Tipp"),
 	info: t("callout-info", "Info"),
@@ -102,8 +106,8 @@ if (icon && iconUrl) {
 		)
 	}
 	<div class={`callout-content min-w-0 flex-1 ${!hasRichTexts ? "simple" : ""}`}>
-		{variantLabel && (
-			<p class="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{variantLabel}</p>
+		{variantLabel[variant] && (
+			<p class="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{variantLabel[variant]}</p>
 		)}
 		{
 			hasRichTexts &&
