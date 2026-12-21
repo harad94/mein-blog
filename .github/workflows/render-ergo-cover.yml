@@ -25,7 +25,12 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
       - name: Cover erzeugen
-        run: node scripts/make-cover.mjs elf-tage-offline-bei-ergo-und-der-dkv gabelung "KI & CYBER"
+        run: |
+          node scripts/make-cover.mjs elf-tage-offline-bei-ergo-und-der-dkv gabelung "KI & CYBER" 2>&1 | tee /tmp/cover-ergo.log
+          if [ ! -s public/images/covers/elf-tage-offline-bei-ergo-und-der-dkv.png ]; then
+            echo "::error::$(paste -sd ' ' /tmp/cover-ergo.log)"
+            exit 1
+          fi
       - name: Cover-Dateien prüfen
         run: |
           test -s public/images/covers/elf-tage-offline-bei-ergo-und-der-dkv.svg
