@@ -285,7 +285,7 @@
 		// Umami is a privacy-focused, open-source analytics alternative to Google Analytics.
 		umami: {
 			"use-umami": true,
-			// TODO: Website-ID aus dem Umami-Dashboard eintragen (https://app.umami.is → Website → Settings → ID, UUID-Format).
+			// Website-ID aus dem Umami-Dashboard (https://app.umami.is → Website → Settings → ID, UUID-Format).
 			"data-website-id": "eb715f43-9bf5-4079-b410-eff95a75aa6b",
 			// Set to true if you are hosting your own Umami instance.
 			"self-hosted": false,
