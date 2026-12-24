@@ -171,6 +171,7 @@ const readingTimeMinutes = postFound && blocks && blocks.length > 0 ? estimateRe
 const { prev: prevPost, next: nextPost } = postFound
 	? getAdjacentPosts(post, await getAllPosts())
 	: { prev: null, next: null };
+const hasLeadingCallout = !hasExternalDescriptor && blocks?.[0]?.Type === "callout";
 ---
 
 {
@@ -180,6 +181,7 @@ const { prev: prevPost, next: nextPost } = postFound
 			readingTimeMinutes={readingTimeMinutes}
 			prevPost={prevPost}
 			nextPost={nextPost}
+			hasLeadingCallout={hasLeadingCallout}
 			headings={headings}
 			shouldUseCache={shouldUseCache}
 			footnotesInPage={footnotesInPage}
@@ -268,7 +270,9 @@ const { prev: prevPost, next: nextPost } = postFound
 					<div set:html={cachedHtml} />
 				) : (
 					<>
-						{blocks && <NotionBlocks blocks={blocks} />}
+						{blocks && (
+							<NotionBlocks blocks={blocks} leadingCalloutAsKeyTakeaway={hasLeadingCallout} />
+						)}
 						{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
 						{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
 							adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[

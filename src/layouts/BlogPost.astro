@@ -27,6 +27,7 @@ interface Props {
 	readingTimeMinutes?: number;
 	prevPost?: Post | null;
 	nextPost?: Post | null;
+	hasLeadingCallout?: boolean;
 }
 
 const {
@@ -40,6 +41,7 @@ const {
 	readingTimeMinutes = 0,
 	prevPost = null,
 	nextPost = null,
+	hasLeadingCallout = false,
 } = Astro.props;
 
 // Add Interlinked Content heading to TOC if interlinked content exist
@@ -107,7 +109,7 @@ const mailtoHref = `mailto:?subject=${encodeURIComponent(post.Title)}&body=${enc
 			<div id="blog-hero">
 				<BlogHero post={post} readingTimeMinutes={readingTimeMinutes} />
 			</div>
-			{post.Excerpt && (
+			{post.Excerpt && !hasLeadingCallout && (
 				<aside
 					class="mb-2 rounded-xl border-2 border-accent/30 bg-accent/5 p-5"
 					aria-label={t("key-takeaway", "Kernaussage")}

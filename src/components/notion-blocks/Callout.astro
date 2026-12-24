@@ -12,9 +12,10 @@ export interface Props {
 	block: interfaces.Block;
 	renderChildren?: boolean; // Make this optional
 	setId?: boolean;
+	isKeyTakeaway?: boolean;
 }
 
-const { block, renderChildren = true, setId = true } = Astro.props;
+const { block, renderChildren = true, setId = true, isKeyTakeaway = false } = Astro.props;
 const callout = block.Callout!;
 const icon = callout.Icon;
 const iconUrl = icon && "Url" in icon ? icon.Url! : null;
@@ -51,6 +52,7 @@ const variantLabel: Record<string, string> = {
 	good: t("callout-good", "Gut zu wissen"),
 	neutral: "",
 };
+const calloutLabel = isKeyTakeaway ? t("key-takeaway", "Kernaussage") : variantLabel[variant];
 
 let externalIconPath = null;
 let downloadedIcon = null;
@@ -73,8 +75,10 @@ if (icon && iconUrl) {
 ---
 
 <div
-	class={`notion-callout my-6 flex gap-3 rounded-r-xl border-l-4 p-4 ${variantClasses[variant]}`}
+	class={`notion-callout ${isKeyTakeaway ? "key-takeaway" : ""} my-6 flex gap-3 rounded-r-xl border-l-4 p-4 ${variantClasses[variant]}`}
 	id={setId ? block.Id : undefined}
+	role={isKeyTakeaway ? "note" : undefined}
+	aria-label={isKeyTakeaway ? calloutLabel : undefined}
 >
 	{
 		icon && (
@@ -106,8 +110,8 @@ if (icon && iconUrl) {
 		)
 	}
 	<div class={`callout-content min-w-0 flex-1 ${!hasRichTexts ? "simple" : ""}`}>
-		{variantLabel[variant] && (
-			<p class="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{variantLabel[variant]}</p>
+		{calloutLabel && (
+			<p class="mb-1 text-xs font-bold uppercase tracking-wide opacity-70">{calloutLabel}</p>
 		)}
 		{
 			hasRichTexts &&

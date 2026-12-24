@@ -34,9 +34,16 @@ export interface Props {
 	level?: number;
 	renderChildren?: boolean;
 	setId?: boolean;
+	leadingCalloutAsKeyTakeaway?: boolean;
 }
 
-const { blocks: rawBlocks, level = 1, renderChildren = true, setId = true } = Astro.props;
+const {
+	blocks: rawBlocks,
+	level = 1,
+	renderChildren = true,
+	setId = true,
+	leadingCalloutAsKeyTakeaway = false,
+} = Astro.props;
 
 const blocks = rawBlocks.reduce<interfaces.Block[]>((arr, block: interfaces.Block, i: number) => {
 	const isBulletedListItem = block.Type === "bulleted_list_item";
@@ -102,7 +109,7 @@ const bookmarkURLMap = await buildURLToHTMLMap(bookmarkURLs);
 ---
 
 {
-	blocks.map((block: interfaces.Block) => {
+	blocks.map((block: interfaces.Block, blockIndex: number) => {
 		switch (block.Type) {
 			case "paragraph":
 				return <Paragraph block={block} renderChildren={renderChildren} setId={setId} />;
@@ -129,7 +136,14 @@ const bookmarkURLMap = await buildURLToHTMLMap(bookmarkURLs);
 			case "equation":
 				return <Equation block={block} setId={setId} />;
 			case "callout":
-				return <Callout block={block} renderChildren={renderChildren} setId={setId} />;
+				return (
+					<Callout
+						block={block}
+						renderChildren={renderChildren}
+						setId={setId}
+						isKeyTakeaway={leadingCalloutAsKeyTakeaway && blockIndex === 0}
+					/>
+				);
 			case "embed":
 				return <Embed block={block} urlMap={bookmarkURLMap} setId={setId} />;
 			case "bookmark":
