@@ -221,6 +221,32 @@ export default (): AstroIntegration => ({
 ${colorDefinitions}
 }
 
+/* Corporate Design (22.12.2026): interne Artikel-Links im Fließtext orange, Zwischenüberschriften blau.
+   Bewusst unlayered, damit diese Regeln die Tailwind-Utilities (z. B. text-link) schlagen.
+   Gegrenzt auf article[data-pagefind-body], damit Listen-Karten unverändert bleiben. */
+article[data-pagefind-body] .site-page-link {
+  color: #c2410c;
+  text-decoration-color: rgba(194, 65, 12, 0.45);
+}
+article[data-pagefind-body] .site-page-link:hover {
+  text-decoration-color: rgba(194, 65, 12, 0.8);
+}
+:root.dark article[data-pagefind-body] .site-page-link {
+  color: #fb923c;
+  text-decoration-color: rgba(251, 146, 60, 0.55);
+}
+.notion-h2,
+.notion-h3 {
+  color: #2563eb;
+}
+:root.dark .notion-h2,
+:root.dark .notion-h3 {
+  color: #93c5fd;
+}
+::selection {
+  background: rgba(194, 65, 12, 0.22);
+}
+
 @layer base {
   :root {
     color-scheme: light;

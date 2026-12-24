@@ -68,6 +68,7 @@ const { richText, blockID, block } = Astro.props;
 																<MentionPage
 																	pageId={richText.Mention.Page.PageId}
 																	blockId={richText.Mention.Page.BlockId}
+																	fallbackText={richText.PlainText}
 																/>
 															)}
 															{richText.Mention && richText.Mention.DateStr && (

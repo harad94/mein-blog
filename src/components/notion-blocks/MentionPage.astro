@@ -17,9 +17,11 @@ import { t } from "@/constants";
 export interface Props {
 	pageId: string;
 	blockId?: string | undefined;
+	/** Anzeigetext der Mention, falls die Zielseite nicht veröffentlicht/auflösbar ist (verhindert leere Bullets). */
+	fallbackText?: string | undefined;
 }
 
-const { pageId, blockId } = Astro.props;
+const { pageId, blockId, fallbackText } = Astro.props;
 
 let post: Post | null = null;
 if (pageId) {
@@ -60,7 +62,7 @@ if (!external && icon && iconUrl) {
 ---
 
 {
-	post && (
+	post ? (
 		<a
 			href={hreflink}
 			class="site-page-link text-link inline items-center justify-center"
@@ -112,5 +114,11 @@ if (!external && icon && iconUrl) {
 				</span>
 			</>
 		</a>
-	)
-}
+	) : fallbackText ? (
+		<span class="inline items-center justify-center opacity-60">
+			<span class="mr-1 inline">
+				<Icon name={"document"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
+			</span>
+			<span class="inline w-full">{fallbackText}</span>
+		</span>
+	) : null}
