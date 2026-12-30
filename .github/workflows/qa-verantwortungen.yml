@@ -1,4 +1,4 @@
-name: QA fÃ¼r klare Verantwortungen
+name: QA für klare Verantwortungen
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
-      - name: Artikel und RSS prÃ¼fen, Screenshots erzeugen
+      - name: Artikel und RSS prüfen, Screenshots erzeugen
         run: |
           cat > /tmp/qa-verantwortungen.mjs <<'NODE'
           import { chromium } from 'playwright';
@@ -39,8 +39,8 @@ jobs:
           const rssUrl = 'https://der-kultivierte-mann.de/rss.xml';
           const slug = 'gute-arbeit-braucht-klare-verantwortungen';
           const title = 'Gute Arbeit braucht klare Verantwortungen';
-          const excerpt = 'Selbstorganisation und BÃ¼roprÃ¤senz sind keine Garanten fÃ¼r gute Arbeit. Entscheidend sind klare Verantwortungen, verlÃ¤ssliche Zusammenarbeit und eine FÃ¼hrung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.';
-          const lead = 'KÃ¼rzlich erschien in der SÃ¼ddeutsche Zeitung ein Artikel von Valentin Dornis Ã¼ber die Unternehmen Wildling und Einhorn. Die Financial Times berichtet in einem Artikel von Emma Dunkley Ã¼ber FÃ¼hrungskrÃ¤fte, die mehr BÃ¼roprÃ¤senz anordnen und selbst unter den neuen Regeln leiden. Der SZ-Artikel handelt von mehr Freiheit durch New Work, der FT-Artikel von mehr PrÃ¤senzpflicht. Beide BeitrÃ¤ge zusammen werfen die Frage auf, ob gute Arbeit vor allem vom Arbeitsort abhÃ¤ngt oder von der Organisation der Zusammenarbeit.';
+          const excerpt = 'Selbstorganisation und Büropräsenz sind keine Garanten für gute Arbeit. Entscheidend sind klare Verantwortungen, verlässliche Zusammenarbeit und eine Führung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.';
+          const lead = 'Kürzlich erschien in der Süddeutsche Zeitung ein Artikel von Valentin Dornis über die Unternehmen Wildling und Einhorn. Die Financial Times berichtet in einem Artikel von Emma Dunkley über Führungskräfte, die mehr Büropräsenz anordnen und selbst unter den neuen Regeln leiden. Der SZ-Artikel handelt von mehr Freiheit durch New Work, der FT-Artikel von mehr Präsenzpflicht. Beide Beiträge zusammen werfen die Frage auf, ob gute Arbeit vor allem vom Arbeitsort abhängt oder von der Organisation der Zusammenarbeit.';
           const sourceUrls = [
             'https://www.sz.de/li.3592250',
             'https://www.ft.com/content/65a2def7-8535-4662-8105-d15aaa9e9ea5',
@@ -65,7 +65,7 @@ jobs:
                 ready = true;
                 break;
               }
-              lastError = 'Inhalt noch nicht vollstÃ¤ndig';
+              lastError = 'Inhalt noch nicht vollständig';
             } catch (error) {
               lastError = String(error);
             }
@@ -205,6 +205,6 @@ jobs:
             echo "QA-Nachweis ist bereits aktuell."
             exit 0
           fi
-          git commit -m "QA-Nachweis fÃ¼r klare Verantwortungen"
+          git commit -m "QA-Nachweis für klare Verantwortungen"
           git pull --rebase origin main
           git push origin main
