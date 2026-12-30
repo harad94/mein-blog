@@ -30,6 +30,8 @@ jobs:
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
       - name: Artikel und RSS prüfen, Screenshots erzeugen
+        id: qa
+        continue-on-error: true
         run: |
           cat > /tmp/qa-verantwortungen.mjs <<'NODE'
           import { chromium } from 'playwright';
@@ -192,11 +194,16 @@ jobs:
           NODE
           node /tmp/qa-verantwortungen.mjs
       - name: QA-Dateien packen
+        if: always()
         run: |
-          test -s qa-verantwortungen/report.json
+          mkdir -p qa-verantwortungen
+          if [ ! -s qa-verantwortungen/report.json ]; then
+            printf '{"error":"QA-Skript vor dem Report abgebrochen"}\n' > qa-verantwortungen/report.json
+          fi
           zip -r qa-verantwortungen.zip qa-verantwortungen
           test -s qa-verantwortungen.zip
       - name: QA-Nachweis committen
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -208,3 +215,10 @@ jobs:
           git commit -m "QA-Nachweis für klare Verantwortungen"
           git pull --rebase origin main
           git push origin main
+      - name: QA-Ergebnis bewerten
+        if: always()
+        run: |
+          if [ "${{ steps.qa.outcome }}" != "success" ]; then
+            echo "QA-Skript fehlgeschlagen. Der Nachweis wurde dennoch committed."
+            exit 1
+          fi
