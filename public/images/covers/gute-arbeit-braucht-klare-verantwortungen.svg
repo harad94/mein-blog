@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Gute Arbeit braucht klare Verantwortungen</title>
+  <desc id="desc">Drei farbige Bausteine für Rollen, Absprachen und Ziele tragen ein gemeinsames Ergebnis. Daneben steht die Überschrift Klare Verantwortung.</desc>
+  <rect width="1600" height="900" fill="#0F172A"/>
+
+  <rect x="110" y="110" width="12" height="44" rx="6" fill="#F2B705"/>
+  <text x="146" y="143" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4" fill="#F2B705">GUTE ARBEIT</text>
+
+  <text x="110" y="330" font-family="Helvetica, Arial, sans-serif" font-size="100" font-weight="700" fill="#F5EFE3">KLARE</text>
+  <text x="110" y="438" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#F5EFE3">VERANTWORTUNG</text>
+
+  <text x="110" y="556" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#CBD5E1">Verlässliche Zusammenarbeit</text>
+  <text x="110" y="606" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#CBD5E1">statt sichtbarer Anwesenheit</text>
+
+  <text x="850" y="164" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#CBD5E1">ZUSAMMENARBEIT</text>
+
+  <rect x="850" y="240" width="190" height="300" rx="28" fill="#2563EB"/>
+  <rect x="1075" y="240" width="190" height="300" rx="28" fill="#CE3A28"/>
+  <rect x="1300" y="240" width="190" height="300" rx="28" fill="#F2B705"/>
+
+  <text x="945" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="74" font-weight="700" fill="#F5EFE3">01</text>
+  <text x="1170" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="74" font-weight="700" fill="#F5EFE3">02</text>
+  <text x="1395" y="356" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="74" font-weight="700" fill="#0F172A">03</text>
+
+  <text x="945" y="462" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1" fill="#F5EFE3">ROLLEN</text>
+  <text x="1170" y="462" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.5" fill="#F5EFE3">ABSPRACHEN</text>
+  <text x="1395" y="462" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1" fill="#0F172A">ZIELE</text>
+
+  <path d="M945 540 V650" stroke="#2563EB" stroke-width="8"/>
+  <path d="M1170 540 V650" stroke="#CE3A28" stroke-width="8"/>
+  <path d="M1395 540 V650" stroke="#F2B705" stroke-width="8"/>
+
+  <rect x="850" y="650" width="640" height="130" rx="28" fill="#F5EFE3"/>
+  <text x="1170" y="707" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#0F172A">GEMEINSAMES</text>
+  <text x="1170" y="758" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="2" fill="#0F172A">ERGEBNIS</text>
+</svg>
