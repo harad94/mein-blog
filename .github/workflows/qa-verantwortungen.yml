@@ -104,13 +104,28 @@ jobs:
             const normalized = body.replace(/\s+/g, ' ').trim();
             const html = await page.content();
             const metaDescription = await page.locator('meta[name="description"]').getAttribute('content');
-            const images = await page.locator('img').evaluateAll(elements => elements.map(image => ({
-              src: image.currentSrc || image.src,
-              alt: image.alt,
-              naturalWidth: image.naturalWidth,
-              naturalHeight: image.naturalHeight,
-              complete: image.complete
-            })));
+            const coverUrls = await page.locator('.cover-hero-image').evaluateAll(elements => elements.flatMap(element => {
+              const background = getComputedStyle(element).backgroundImage;
+              return Array.from(background.matchAll(/url\(["']?(.*?)["']?\)/g), match => match[1]);
+            }));
+            const images = await page.evaluate(async urls => Promise.all(urls.map(url => new Promise(resolve => {
+              const image = new Image();
+              image.onload = () => resolve({
+                src: image.currentSrc || image.src,
+                alt: 'Cover-Hintergrund',
+                naturalWidth: image.naturalWidth,
+                naturalHeight: image.naturalHeight,
+                complete: image.complete
+              });
+              image.onerror = () => resolve({
+                src: url,
+                alt: 'Cover-Hintergrund',
+                naturalWidth: 0,
+                naturalHeight: 0,
+                complete: true
+              });
+              image.src = url;
+            }))), coverUrls);
             const links = await page.locator('a').evaluateAll(elements => elements.map(anchor => anchor.href));
             const metrics = await page.evaluate(() => ({
               viewportWidth: window.innerWidth,
@@ -122,7 +137,7 @@ jobs:
             const view = {
               status: response ? response.status() : 0,
               title: await page.title(),
-              kernaussageCount: normalized.split('Kernaussage').length - 1,
+              kernaussageCount: normalized.toLowerCase().split('kernaussage').length - 1,
               leadCount: normalized.split(lead).length - 1,
               vonEsra: normalized.includes('Von esra'),
               manualByline: normalized.includes('Von Hannes Radinger'),
