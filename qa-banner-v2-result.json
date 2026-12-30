@@ -1,0 +1,28 @@
+{
+  "result": "QA_OK",
+  "checkedAt": "2026-12-30T16:53:35.224Z",
+  "runId": "52796174164",
+  "runAttempt": "1",
+  "articleUrl": "https://der-kultivierte-mann.de/posts/gute-arbeit-braucht-klare-verantwortungen/?banner=v2&qa=52796174164-1",
+  "htmlContainsV2": true,
+  "heroUrl": "/_astro/gute-arbeit-braucht-klare-verantwortungen-v2.CQQ1bSok_LBXXd.webp",
+  "heroMeans": [
+    233.3773402777778,
+    222.61865069444445,
+    196.9934798611111
+  ],
+  "expectedMeans": [
+    233.38016736111112,
+    221.75963472222222,
+    196.24030763888888
+  ],
+  "expectedSha256": "94ebd81ae487d8cc0558bd9f8a6206d0b72c3cc6b47e9bff26af42671627765f",
+  "publicCopyUrl": "https://der-kultivierte-mann.de/notion/covers/gute-arbeit-braucht-klare-verantwortungen-v2.png?qa=52796174164-1",
+  "publicCopySha256": "94ebd81ae487d8cc0558bd9f8a6206d0b72c3cc6b47e9bff26af42671627765f",
+  "publicCopyByteHashMatches": true,
+  "publicCopyPixelMatch": true,
+  "publicCopyDimensions": [
+    1600,
+    900
+  ]
+}
