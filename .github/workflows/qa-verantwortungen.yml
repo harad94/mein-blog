@@ -1,0 +1,210 @@
+name: QA fÃ¼r klare Verantwortungen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/qa-verantwortungen.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qa-verantwortungen
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v6
+      - name: Node einrichten
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - name: Playwright installieren
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Artikel und RSS prÃ¼fen, Screenshots erzeugen
+        run: |
+          cat > /tmp/qa-verantwortungen.mjs <<'NODE'
+          import { chromium } from 'playwright';
+          import { mkdir, writeFile } from 'node:fs/promises';
+          
+          const articleUrl = 'https://der-kultivierte-mann.de/posts/gute-arbeit-braucht-klare-verantwortungen/';
+          const rssUrl = 'https://der-kultivierte-mann.de/rss.xml';
+          const slug = 'gute-arbeit-braucht-klare-verantwortungen';
+          const title = 'Gute Arbeit braucht klare Verantwortungen';
+          const excerpt = 'Selbstorganisation und BÃ¼roprÃ¤senz sind keine Garanten fÃ¼r gute Arbeit. Entscheidend sind klare Verantwortungen, verlÃ¤ssliche Zusammenarbeit und eine FÃ¼hrung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.';
+          const lead = 'KÃ¼rzlich erschien in der SÃ¼ddeutsche Zeitung ein Artikel von Valentin Dornis Ã¼ber die Unternehmen Wildling und Einhorn. Die Financial Times berichtet in einem Artikel von Emma Dunkley Ã¼ber FÃ¼hrungskrÃ¤fte, die mehr BÃ¼roprÃ¤senz anordnen und selbst unter den neuen Regeln leiden. Der SZ-Artikel handelt von mehr Freiheit durch New Work, der FT-Artikel von mehr PrÃ¤senzpflicht. Beide BeitrÃ¤ge zusammen werfen die Frage auf, ob gute Arbeit vor allem vom Arbeitsort abhÃ¤ngt oder von der Organisation der Zusammenarbeit.';
+          const sourceUrls = [
+            'https://www.sz.de/li.3592250',
+            'https://www.ft.com/content/65a2def7-8535-4662-8105-d15aaa9e9ea5',
+            'https://www.hachettebookgroup.com/titles/cal-newport/deep-work/9781455586691/'
+          ];
+          const blogUrls = [
+            'https://der-kultivierte-mann.de/posts/der-mann-und-die-arbeit/',
+            'https://der-kultivierte-mann.de/posts/ki-entscheidet-ueber-einstellung-und-kuendigung/'
+          ];
+          const outDir = 'qa-verantwortungen';
+          await mkdir(outDir, { recursive: true });
+          
+          let ready = false;
+          let lastStatus = 0;
+          let lastError = '';
+          for (let attempt = 0; attempt < 60; attempt += 1) {
+            try {
+              const response = await fetch(articleUrl, { cache: 'no-store' });
+              lastStatus = response.status;
+              const html = await response.text();
+              if (response.ok && html.includes(title) && html.includes('Kernaussage')) {
+                ready = true;
+                break;
+              }
+              lastError = 'Inhalt noch nicht vollstÃ¤ndig';
+            } catch (error) {
+              lastError = String(error);
+            }
+            await new Promise(resolve => setTimeout(resolve, 10000));
+          }
+          if (!ready) {
+            throw new Error(`Artikel nicht bereit: HTTP ${lastStatus}, ${lastError}`);
+          }
+          
+          const browser = await chromium.launch({ headless: true });
+          const report = { articleUrl, checkedAt: new Date().toISOString(), views: {} };
+          
+          async function capture(name, contextOptions) {
+            const context = await browser.newContext(contextOptions);
+            const page = await context.newPage();
+            const response = await page.goto(articleUrl, { waitUntil: 'load', timeout: 90000 });
+            await page.waitForTimeout(3000);
+            await page.evaluate(() => document.fonts.ready);
+            const body = await page.locator('body').innerText();
+            const normalized = body.replace(/\s+/g, ' ').trim();
+            const html = await page.content();
+            const metaDescription = await page.locator('meta[name="description"]').getAttribute('content');
+            const images = await page.locator('img').evaluateAll(elements => elements.map(image => ({
+              src: image.currentSrc || image.src,
+              alt: image.alt,
+              naturalWidth: image.naturalWidth,
+              naturalHeight: image.naturalHeight,
+              complete: image.complete
+            })));
+            const links = await page.locator('a').evaluateAll(elements => elements.map(anchor => anchor.href));
+            const metrics = await page.evaluate(() => ({
+              viewportWidth: window.innerWidth,
+              viewportHeight: window.innerHeight,
+              scrollWidth: document.documentElement.scrollWidth,
+              scrollHeight: document.documentElement.scrollHeight
+            }));
+            const countLink = url => links.filter(candidate => candidate.replace(/^http:/, 'https:') === url).length;
+            const view = {
+              status: response ? response.status() : 0,
+              title: await page.title(),
+              kernaussageCount: normalized.split('Kernaussage').length - 1,
+              leadCount: normalized.split(lead).length - 1,
+              vonEsra: normalized.includes('Von esra'),
+              manualByline: normalized.includes('Von Hannes Radinger'),
+              objectObject: normalized.includes('[object Object]'),
+              metaDescription,
+              metaMatches: metaDescription === excerpt,
+              coverImages: images.filter(image => image.src.includes(slug)),
+              sourceLinkCounts: Object.fromEntries(sourceUrls.map(url => [url, countLink(url)])),
+              blogLinkCounts: Object.fromEntries(blogUrls.map(url => [url, countLink(url)])),
+              listCount: await page.locator('ul').count(),
+              metrics
+            };
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.screenshot({ path: `${outDir}/${name}-top.png`, fullPage: false });
+            try {
+              await page.screenshot({ path: `${outDir}/${name}-full.png`, fullPage: true });
+              view.fullPageScreenshot = true;
+            } catch (error) {
+              view.fullPageScreenshot = false;
+              view.fullPageError = String(error);
+            }
+            await writeFile(`${outDir}/${name}.html`, html);
+            report.views[name] = view;
+            await context.close();
+          }
+          
+          await capture('desktop', { viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+          await capture('mobile', {
+            viewport: { width: 390, height: 844 },
+            deviceScaleFactor: 1,
+            isMobile: true,
+            hasTouch: true
+          });
+          await browser.close();
+          
+          const rssResponse = await fetch(`${rssUrl}?qa=${Date.now()}`, { cache: 'no-store' });
+          const rss = await rssResponse.text();
+          const decodeEntities = value => value
+            .replace(/&amp;#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+            .replace(/&amp;#([0-9]+);/g, (_, decimal) => String.fromCodePoint(parseInt(decimal, 10)))
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/&amp;/g, '&');
+          const rssDecoded = decodeEntities(rss);
+          report.rss = {
+            status: rssResponse.status,
+            title: rssDecoded.includes(`<title>${title}</title>`),
+            excerpt: rssDecoded.includes(excerpt),
+            lead: rssDecoded.includes(lead),
+            slug: rssDecoded.includes(slug)
+          };
+          await writeFile(`${outDir}/rss.xml`, rss);
+          await writeFile(`${outDir}/report.json`, JSON.stringify(report, null, 2));
+          console.log(JSON.stringify(report, null, 2));
+          
+          const failures = [];
+          for (const [name, view] of Object.entries(report.views)) {
+            if (view.status !== 200) failures.push(`${name}: HTTP ${view.status}`);
+            if (view.kernaussageCount !== 1) failures.push(`${name}: Kernaussage ${view.kernaussageCount}`);
+            if (view.leadCount !== 1) failures.push(`${name}: Lead ${view.leadCount}`);
+            if (!view.vonEsra) failures.push(`${name}: Von esra fehlt`);
+            if (view.manualByline) failures.push(`${name}: doppelte Byline`);
+            if (view.objectObject) failures.push(`${name}: [object Object]`);
+            if (!view.metaMatches) failures.push(`${name}: Meta-Beschreibung abweichend`);
+            if (view.coverImages.length < 1) failures.push(`${name}: Cover fehlt`);
+            if (view.coverImages.some(image => !image.complete || image.naturalWidth === 0)) failures.push(`${name}: Cover nicht geladen`);
+            if (view.listCount < 1) failures.push(`${name}: Listen fehlen`);
+            if (!view.fullPageScreenshot) failures.push(`${name}: Full-Page-Screenshot fehlgeschlagen`);
+            for (const [url, count] of Object.entries(view.sourceLinkCounts)) {
+              if (count < 1) failures.push(`${name}: Quellenlink fehlt: ${url}`);
+            }
+            for (const [url, count] of Object.entries(view.blogLinkCounts)) {
+              if (count < 1) failures.push(`${name}: Bloglink fehlt: ${url}`);
+            }
+          }
+          if (report.rss.status !== 200 || !report.rss.title || !report.rss.excerpt || !report.rss.lead || !report.rss.slug) {
+            failures.push(`RSS: ${JSON.stringify(report.rss)}`);
+          }
+          if (failures.length > 0) {
+            throw new Error(`QA fehlgeschlagen: ${failures.join('; ')}`);
+          }
+          NODE
+          node /tmp/qa-verantwortungen.mjs
+      - name: QA-Dateien packen
+        run: |
+          test -s qa-verantwortungen/report.json
+          zip -r qa-verantwortungen.zip qa-verantwortungen
+          test -s qa-verantwortungen.zip
+      - name: QA-Nachweis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- qa-verantwortungen.zip
+          if git diff --cached --quiet; then
+            echo "QA-Nachweis ist bereits aktuell."
+            exit 0
+          fi
+          git commit -m "QA-Nachweis fÃ¼r klare Verantwortungen"
+          git pull --rebase origin main
+          git push origin main
