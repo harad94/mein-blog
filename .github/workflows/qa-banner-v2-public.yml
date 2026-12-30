@@ -1,0 +1,118 @@
+name: Öffentliche Banner-v2-QA
+on:
+  push:
+    branches:
+      - banner-klare-verantwortungen-v2
+    paths:
+      - .github/workflows/qa-banner-v2-public.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - run: npm install --no-save --package-lock=false sharp
+      - name: Öffentliches Hero-Bild und Notion-Kopie prüfen
+        env:
+          QA_RUN_ID: ${{ github.run_id }}
+          QA_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          node <<'NODE'
+          const sharp = require('sharp');
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const assert = require('node:assert/strict');
+
+          async function main() {
+            const run = process.env.QA_RUN_ID + '-' + process.env.QA_RUN_ATTEMPT;
+            const articleUrl = 'https://der-kultivierte-mann.de/posts/gute-arbeit-braucht-klare-verantwortungen/?banner=v2&qa=' + run;
+            const articleResponse = await fetch(articleUrl, { headers: { 'cache-control': 'no-cache' } });
+            assert.equal(articleResponse.status, 200, 'Artikel-HTTP-Status ' + articleResponse.status);
+            const html = await articleResponse.text();
+            const htmlContainsV2 = html.includes('gute-arbeit-braucht-klare-verantwortungen-v2');
+            assert.ok(htmlContainsV2, 'Die versionierte Bild-URL fehlt im öffentlichen HTML');
+
+            const heroTag = html.match(/<div\b[^>]*class="[^"]*cover-hero-image[^"]*"[^>]*>/i)?.[0];
+            assert.ok(heroTag, 'Das öffentliche Hero-Element wurde nicht gefunden');
+            const encodedStyle = heroTag.match(/\bstyle="([^"]*)"/i)?.[1];
+            assert.ok(encodedStyle, 'Der Hero-Stil wurde nicht gefunden');
+            const style = encodedStyle.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+            const heroUrl = [...style.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)][0]?.[1];
+            assert.ok(heroUrl, 'Die Hero-Bild-URL wurde nicht gefunden');
+            assert.ok(heroUrl.includes('gute-arbeit-braucht-klare-verantwortungen-v2'), 'Das öffentliche Hero verwendet nicht v2: ' + heroUrl);
+
+            const heroFetchUrl = new URL(heroUrl, articleUrl);
+            heroFetchUrl.searchParams.set('qa', run);
+            const heroResponse = await fetch(heroFetchUrl, { headers: { 'cache-control': 'no-cache' } });
+            assert.equal(heroResponse.status, 200, 'Hero-Bild-HTTP-Status ' + heroResponse.status);
+            const heroBuffer = Buffer.from(await heroResponse.arrayBuffer());
+            assert.ok(heroBuffer.length > 1000, 'Das Hero-Bild ist unerwartet klein');
+            const heroStats = await sharp(heroBuffer).stats();
+            const heroMeans = heroStats.channels.slice(0, 3).map(channel => channel.mean);
+            assert.ok(heroMeans[0] > 180 && heroMeans[1] > 170 && heroMeans[2] > 140, 'Das öffentliche Hero ist noch dunkel: ' + heroMeans.join(', '));
+
+            const expectedUrl = 'https://raw.githubusercontent.com/harad94/mein-blog/ded96da240c151f6e6217cee0571bc93b0c0ff8d/public/images/covers/gute-arbeit-braucht-klare-verantwortungen-v2.png?qa=' + run;
+            const publicCopyUrl = 'https://der-kultivierte-mann.de/notion/covers/gute-arbeit-braucht-klare-verantwortungen-v2.png?qa=' + run;
+            const [expectedResponse, publicCopyResponse] = await Promise.all([
+              fetch(expectedUrl, { headers: { 'cache-control': 'no-cache' } }),
+              fetch(publicCopyUrl, { headers: { 'cache-control': 'no-cache' } })
+            ]);
+            assert.equal(expectedResponse.status, 200, 'Referenzbild-HTTP-Status ' + expectedResponse.status);
+            assert.equal(publicCopyResponse.status, 200, 'Öffentliche Notion-Kopie-HTTP-Status ' + publicCopyResponse.status);
+            const expectedBuffer = Buffer.from(await expectedResponse.arrayBuffer());
+            const publicCopyBuffer = Buffer.from(await publicCopyResponse.arrayBuffer());
+            const expectedHash = crypto.createHash('sha256').update(expectedBuffer).digest('hex');
+            const publicCopyHash = crypto.createHash('sha256').update(publicCopyBuffer).digest('hex');
+            assert.equal(expectedHash, '94ebd81ae487d8cc0558bd9f8a6206d0b72c3cc6b47e9bff26af42671627765f', 'Das Referenzbild hat nicht den erwarteten Hash');
+
+            const expectedPixels = await sharp(expectedBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+            const publicCopyPixels = await sharp(publicCopyBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+            assert.equal(publicCopyPixels.info.width, expectedPixels.info.width, 'Breite der öffentlichen Kopie weicht ab');
+            assert.equal(publicCopyPixels.info.height, expectedPixels.info.height, 'Höhe der öffentlichen Kopie weicht ab');
+            assert.ok(publicCopyPixels.data.equals(expectedPixels.data), 'Die Pixel der öffentlichen Notion-Kopie weichen vom neuen Banner ab');
+
+            const expectedStats = await sharp(expectedBuffer).stats();
+            const expectedMeans = expectedStats.channels.slice(0, 3).map(channel => channel.mean);
+            heroMeans.forEach((mean, index) => {
+              assert.ok(Math.abs(mean - expectedMeans[index]) < 35, 'Hero-Farbkanal ' + index + ' weicht zu stark vom neuen Banner ab');
+            });
+
+            const result = {
+              result: 'QA_OK',
+              checkedAt: new Date().toISOString(),
+              runId: process.env.QA_RUN_ID,
+              runAttempt: process.env.QA_RUN_ATTEMPT,
+              articleUrl,
+              htmlContainsV2,
+              heroUrl,
+              heroMeans,
+              expectedMeans,
+              expectedSha256: expectedHash,
+              publicCopyUrl,
+              publicCopySha256: publicCopyHash,
+              publicCopyByteHashMatches: publicCopyHash === expectedHash,
+              publicCopyPixelMatch: true,
+              publicCopyDimensions: [publicCopyPixels.info.width, publicCopyPixels.info.height]
+            };
+            fs.writeFileSync('qa-banner-v2-result.json', JSON.stringify(result, null, 2) + '\n');
+            console.log('QA_OK ' + JSON.stringify(result));
+          }
+
+          main().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+      - name: QA-Ergebnis auf dem Temporärbranch speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa-banner-v2-result.json
+          git commit -m "Öffentliche Banner-v2-QA dokumentieren"
+          git push origin HEAD:banner-klare-verantwortungen-v2
