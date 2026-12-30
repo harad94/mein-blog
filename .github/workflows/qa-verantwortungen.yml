@@ -26,10 +26,24 @@ jobs:
         with:
           node-version: '26'
       - name: Playwright installieren
+        id: install
+        if: always()
+        continue-on-error: true
         run: |
-          npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps chromium
+          set +e
+          npm install --no-save --package-lock=false playwright > /tmp/qa-install.log 2>&1
+          NPM_STATUS=$?
+          npx playwright install --with-deps chromium >> /tmp/qa-install.log 2>&1
+          PLAYWRIGHT_STATUS=$?
+          set -e
+          cat /tmp/qa-install.log
+          mkdir -p qa-verantwortungen
+          cp /tmp/qa-install.log qa-verantwortungen/install.log
+          if [ "$NPM_STATUS" -ne 0 ] || [ "$PLAYWRIGHT_STATUS" -ne 0 ]; then
+            exit 1
+          fi
       - name: Artikel und RSS prüfen, Screenshots erzeugen
+        if: always()
         id: qa
         continue-on-error: true
         run: |
@@ -192,7 +206,14 @@ jobs:
             throw new Error(`QA fehlgeschlagen: ${failures.join('; ')}`);
           }
           NODE
-          node /tmp/qa-verantwortungen.mjs
+          set +e
+          node /tmp/qa-verantwortungen.mjs > /tmp/qa-run.log 2>&1
+          QA_STATUS=$?
+          set -e
+          cat /tmp/qa-run.log
+          mkdir -p qa-verantwortungen
+          cp /tmp/qa-run.log qa-verantwortungen/run.log
+          exit "$QA_STATUS"
       - name: QA-Dateien packen
         if: always()
         run: |
@@ -218,7 +239,7 @@ jobs:
       - name: QA-Ergebnis bewerten
         if: always()
         run: |
-          if [ "${{ steps.qa.outcome }}" != "success" ]; then
-            echo "QA-Skript fehlgeschlagen. Der Nachweis wurde dennoch committed."
+          if [ "${{ steps.install.outcome }}" != "success" ] || [ "${{ steps.qa.outcome }}" != "success" ]; then
+            echo "Installation oder QA-Skript fehlgeschlagen. Der Nachweis wurde dennoch committed."
             exit 1
           fi
