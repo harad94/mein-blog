@@ -47,7 +47,7 @@ jobs:
         id: qa
         continue-on-error: true
         run: |
-          cat > /tmp/qa-verantwortungen.mjs <<'NODE'
+          cat > qa-verantwortungen.mjs <<'NODE'
           import { chromium } from 'playwright';
           import { mkdir, writeFile } from 'node:fs/promises';
           
@@ -207,7 +207,7 @@ jobs:
           }
           NODE
           set +e
-          node /tmp/qa-verantwortungen.mjs > /tmp/qa-run.log 2>&1
+          node qa-verantwortungen.mjs > /tmp/qa-run.log 2>&1
           QA_STATUS=$?
           set -e
           cat /tmp/qa-run.log
