@@ -1,0 +1,71 @@
+{
+  "articleUrl": "https://der-kultivierte-mann.de/posts/gute-arbeit-braucht-klare-verantwortungen/",
+  "checkedAt": "2026-12-30T06:49:01.514Z",
+  "views": {
+    "desktop": {
+      "status": 200,
+      "title": "Gute Arbeit braucht klare Verantwortungen • Der kultivierte Mann",
+      "kernaussageCount": 0,
+      "leadCount": 1,
+      "vonEsra": true,
+      "manualByline": false,
+      "objectObject": false,
+      "metaDescription": "Selbstorganisation und Büropräsenz sind keine Garanten für gute Arbeit. Entscheidend sind klare Verantwortungen, verlässliche Zusammenarbeit und eine Führung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.",
+      "metaMatches": true,
+      "coverImages": [],
+      "sourceLinkCounts": {
+        "https://www.sz.de/li.3592250": 2,
+        "https://www.ft.com/content/65a2def7-8535-4662-8105-d15aaa9e9ea5": 2,
+        "https://www.hachettebookgroup.com/titles/cal-newport/deep-work/9781455586691/": 2
+      },
+      "blogLinkCounts": {
+        "https://der-kultivierte-mann.de/posts/der-mann-und-die-arbeit/": 2,
+        "https://der-kultivierte-mann.de/posts/ki-entscheidet-ueber-einstellung-und-kuendigung/": 3
+      },
+      "listCount": 5,
+      "metrics": {
+        "viewportWidth": 1440,
+        "viewportHeight": 1000,
+        "scrollWidth": 1425,
+        "scrollHeight": 3445
+      },
+      "fullPageScreenshot": true
+    },
+    "mobile": {
+      "status": 200,
+      "title": "Gute Arbeit braucht klare Verantwortungen • Der kultivierte Mann",
+      "kernaussageCount": 0,
+      "leadCount": 1,
+      "vonEsra": true,
+      "manualByline": false,
+      "objectObject": false,
+      "metaDescription": "Selbstorganisation und Büropräsenz sind keine Garanten für gute Arbeit. Entscheidend sind klare Verantwortungen, verlässliche Zusammenarbeit und eine Führung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.",
+      "metaMatches": true,
+      "coverImages": [],
+      "sourceLinkCounts": {
+        "https://www.sz.de/li.3592250": 2,
+        "https://www.ft.com/content/65a2def7-8535-4662-8105-d15aaa9e9ea5": 2,
+        "https://www.hachettebookgroup.com/titles/cal-newport/deep-work/9781455586691/": 2
+      },
+      "blogLinkCounts": {
+        "https://der-kultivierte-mann.de/posts/der-mann-und-die-arbeit/": 2,
+        "https://der-kultivierte-mann.de/posts/ki-entscheidet-ueber-einstellung-und-kuendigung/": 3
+      },
+      "listCount": 5,
+      "metrics": {
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 4825
+      },
+      "fullPageScreenshot": true
+    }
+  },
+  "rss": {
+    "status": 200,
+    "title": true,
+    "excerpt": true,
+    "lead": true,
+    "slug": true
+  }
+}
