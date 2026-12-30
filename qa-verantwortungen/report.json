@@ -1,18 +1,33 @@
 {
   "articleUrl": "https://der-kultivierte-mann.de/posts/gute-arbeit-braucht-klare-verantwortungen/",
-  "checkedAt": "2026-12-30T06:49:01.514Z",
+  "checkedAt": "2026-12-30T06:51:39.065Z",
   "views": {
     "desktop": {
       "status": 200,
       "title": "Gute Arbeit braucht klare Verantwortungen • Der kultivierte Mann",
-      "kernaussageCount": 0,
+      "kernaussageCount": 1,
       "leadCount": 1,
       "vonEsra": true,
       "manualByline": false,
       "objectObject": false,
       "metaDescription": "Selbstorganisation und Büropräsenz sind keine Garanten für gute Arbeit. Entscheidend sind klare Verantwortungen, verlässliche Zusammenarbeit und eine Führung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.",
       "metaMatches": true,
-      "coverImages": [],
+      "coverImages": [
+        {
+          "src": "https://der-kultivierte-mann.de/_astro/gute-arbeit-braucht-klare-verantwortungen.-yXfiOI-_Z1Lg4zQ.webp",
+          "alt": "Cover-Hintergrund",
+          "naturalWidth": 1600,
+          "naturalHeight": 900,
+          "complete": true
+        },
+        {
+          "src": "https://der-kultivierte-mann.de/_astro/gute-arbeit-braucht-klare-verantwortungen.-yXfiOI-_Z1c2bKR.webp",
+          "alt": "Cover-Hintergrund",
+          "naturalWidth": 1600,
+          "naturalHeight": 900,
+          "complete": true
+        }
+      ],
       "sourceLinkCounts": {
         "https://www.sz.de/li.3592250": 2,
         "https://www.ft.com/content/65a2def7-8535-4662-8105-d15aaa9e9ea5": 2,
@@ -34,14 +49,29 @@
     "mobile": {
       "status": 200,
       "title": "Gute Arbeit braucht klare Verantwortungen • Der kultivierte Mann",
-      "kernaussageCount": 0,
+      "kernaussageCount": 1,
       "leadCount": 1,
       "vonEsra": true,
       "manualByline": false,
       "objectObject": false,
       "metaDescription": "Selbstorganisation und Büropräsenz sind keine Garanten für gute Arbeit. Entscheidend sind klare Verantwortungen, verlässliche Zusammenarbeit und eine Führung, die gemeinsame Ergebnisse statt sichtbarer Anwesenheit organisiert.",
       "metaMatches": true,
-      "coverImages": [],
+      "coverImages": [
+        {
+          "src": "https://der-kultivierte-mann.de/_astro/gute-arbeit-braucht-klare-verantwortungen.-yXfiOI-_Z1Lg4zQ.webp",
+          "alt": "Cover-Hintergrund",
+          "naturalWidth": 1600,
+          "naturalHeight": 900,
+          "complete": true
+        },
+        {
+          "src": "https://der-kultivierte-mann.de/_astro/gute-arbeit-braucht-klare-verantwortungen.-yXfiOI-_Z1c2bKR.webp",
+          "alt": "Cover-Hintergrund",
+          "naturalWidth": 1600,
+          "naturalHeight": 900,
+          "complete": true
+        }
+      ],
       "sourceLinkCounts": {
         "https://www.sz.de/li.3592250": 2,
         "https://www.ft.com/content/65a2def7-8535-4662-8105-d15aaa9e9ea5": 2,
